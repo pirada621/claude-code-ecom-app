@@ -1,0 +1,89 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+import { buttonVariants } from "@/components/ui/button";
+import { formatPrice } from "@/lib/format/currency";
+import { getProductDetail } from "@/lib/products/data";
+import { resolveProductImageUrl } from "@/lib/products/image";
+import { parsePositiveIntParam } from "@/lib/products/query-params";
+
+type Params = { id: string };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const id = parsePositiveIntParam((await params).id);
+  if (id === null) return {};
+
+  const product = await getProductDetail(id);
+  return { title: product?.name ?? "ไม่พบสินค้า" };
+}
+
+export default async function ProductDetailPage({ params }: { params: Promise<Params> }) {
+  const id = parsePositiveIntParam((await params).id);
+  if (id === null) notFound();
+
+  const product = await getProductDetail(id);
+  if (!product) notFound();
+
+  const gallery = product.images.length > 0 ? product.images : null;
+
+  return (
+    <section className="container-page py-10 lg:py-14">
+      <Link href="/products" className="text-sm text-muted-foreground hover:text-foreground">
+        &larr; กลับไปหน้าสินค้าทั้งหมด
+      </Link>
+
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          {gallery ? (
+            gallery.map((image) => (
+              <div key={image.id} className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+                <Image
+                  src={resolveProductImageUrl(image.imageName)}
+                  alt={product.name}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 92vw"
+                  className="object-cover"
+                  priority={image === gallery[0]}
+                />
+              </div>
+            ))
+          ) : (
+            <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+              <Image
+                src={resolveProductImageUrl(null)}
+                alt="ไม่มีรูปสินค้า"
+                fill
+                sizes="(min-width: 1024px) 45vw, 92vw"
+                className="object-cover"
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col">
+          {product.category && (
+            <p className="text-overline text-muted-foreground">{product.category.name}</p>
+          )}
+          <h1 className="text-headline mt-2 text-foreground">{product.name}</h1>
+          <p data-numeric className="mt-4 font-mono text-2xl font-medium text-foreground">
+            {formatPrice(product.price)}
+          </p>
+
+          {product.description && (
+            <p className="mt-6 max-w-[60ch] text-body text-muted-foreground">{product.description}</p>
+          )}
+
+          <Link href="/products" className={buttonVariants({ variant: "outline", className: "mt-8 self-start" })}>
+            ดูสินค้าอื่น ๆ
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

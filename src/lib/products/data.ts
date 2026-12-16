@@ -1,0 +1,179 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import { getSupabaseClient } from "@/lib/supabase/client";
+import type { ListingSearchParams } from "@/lib/products/query-params";
+import type { ProductCategory, ProductDetail, ProductListResult } from "@/lib/products/types";
+
+export const PRODUCT_PAGE_SIZE = 12 as const;
+
+/** Wraps a Postgres/PostgREST failure so raw error details never reach the UI. */
+export class ProductQueryError extends Error {
+  constructor(message: string, public readonly cause: unknown) {
+    super(message);
+    this.name = "ProductQueryError";
+  }
+}
+
+type ProductImageRow = {
+  id: number;
+  image_name: string;
+  created_at: string | null;
+};
+
+type ProductListRow = {
+  id: number;
+  name: string;
+  price: string | number;
+  product_images: ProductImageRow[] | null;
+};
+
+type ProductDetailRow = {
+  id: number;
+  name: string;
+  description: string | null;
+  price: string | number;
+  categories: { id: number; name: string } | null;
+  product_images: ProductImageRow[] | null;
+};
+
+function mainImageName(images: ProductImageRow[] | null): string | null {
+  return images?.[0]?.image_name ?? null;
+}
+
+/** PostgREST error code for an offset beyond the last row a filter can match. */
+const RANGE_NOT_SATISFIABLE = "PGRST103";
+
+async function countProducts(
+  params: Pick<ListingSearchParams, "q" | "categoryId">,
+  client: SupabaseClient
+): Promise<number> {
+  let query = client.from("products").select("id", { count: "exact", head: true });
+
+  if (params.q) {
+    query = query.ilike("name", `%${params.q}%`);
+  }
+  if (params.categoryId) {
+    query = query.eq("category_id", params.categoryId);
+  }
+
+  const { count, error } = await query;
+
+  if (error) {
+    throw new ProductQueryError("Failed to count products", error);
+  }
+  return count ?? 0;
+}
+
+export async function getProductListing(
+  params: ListingSearchParams,
+  client: SupabaseClient = getSupabaseClient()
+): Promise<ProductListResult> {
+  const page = params.page;
+  const from = (page - 1) * PRODUCT_PAGE_SIZE;
+  const to = from + PRODUCT_PAGE_SIZE - 1;
+
+  let query = client
+    .from("products")
+    .select("id, name, price, product_images(id, image_name, created_at)", { count: "exact" })
+    .order("created_at", { foreignTable: "product_images", ascending: true, nullsFirst: false })
+    .order("id", { foreignTable: "product_images", ascending: true })
+    .limit(1, { foreignTable: "product_images" });
+
+  if (params.q) {
+    query = query.ilike("name", `%${params.q}%`);
+  }
+  if (params.categoryId) {
+    query = query.eq("category_id", params.categoryId);
+  }
+
+  if (params.sort === "price_asc") {
+    query = query.order("price", { ascending: true }).order("id", { ascending: true });
+  } else if (params.sort === "price_desc") {
+    query = query.order("price", { ascending: false }).order("id", { ascending: true });
+  } else {
+    query = query.order("id", { ascending: true });
+  }
+
+  const { data, count, error } = await query.range(from, to);
+
+  if (error) {
+    // A page beyond the last available one is a normal empty-state case, not
+    // a failure — fall back to a plain count so the UI can offer a way back
+    // to page 1 instead of showing a generic error.
+    if (error.code === RANGE_NOT_SATISFIABLE) {
+      const totalItems = await countProducts(params, client);
+      return {
+        items: [],
+        totalItems,
+        page,
+        pageSize: PRODUCT_PAGE_SIZE,
+        totalPages: totalItems === 0 ? 0 : Math.ceil(totalItems / PRODUCT_PAGE_SIZE),
+      };
+    }
+    throw new ProductQueryError("Failed to load product listing", error);
+  }
+
+  const rows = (data ?? []) as unknown as ProductListRow[];
+  const totalItems = count ?? 0;
+  const totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / PRODUCT_PAGE_SIZE);
+
+  return {
+    items: rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      price: row.price,
+      mainImageName: mainImageName(row.product_images),
+    })),
+    totalItems,
+    page,
+    pageSize: PRODUCT_PAGE_SIZE,
+    totalPages,
+  };
+}
+
+export async function getCategories(
+  client: SupabaseClient = getSupabaseClient()
+): Promise<ProductCategory[]> {
+  const { data, error } = await client.from("categories").select("id, name").order("id", { ascending: true });
+
+  if (error) {
+    throw new ProductQueryError("Failed to load categories", error);
+  }
+
+  return (data ?? []) as ProductCategory[];
+}
+
+export async function getProductDetail(
+  id: number,
+  client: SupabaseClient = getSupabaseClient()
+): Promise<ProductDetail | null> {
+  const { data, error } = await client
+    .from("products")
+    .select(
+      "id, name, description, price, categories(id, name), product_images(id, image_name, created_at)"
+    )
+    .order("created_at", { foreignTable: "product_images", ascending: true, nullsFirst: false })
+    .order("id", { foreignTable: "product_images", ascending: true })
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new ProductQueryError("Failed to load product detail", error);
+  }
+  if (!data) return null;
+
+  const row = data as unknown as ProductDetailRow;
+
+  return {
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    price: row.price,
+    category: row.categories ? { id: row.categories.id, name: row.categories.name } : null,
+    images: (row.product_images ?? []).map((image) => ({
+      id: image.id,
+      imageName: image.image_name,
+      createdAt: image.created_at,
+    })),
+  };
+}

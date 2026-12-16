@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Latin face first, the matching Thai face picks up the Thai glyphs behind it */
+  --font-sans: var(--font-geist), var(--font-thai-sans), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), var(--font-thai-serif), ui-serif,
+    Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-error-foreground: var(--error-foreground);
+  --color-error: var(--error);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Radius scale — tighter on inner elements, softer on containers */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 9999px;
+
+  /* Elevation — shadows carry the warm hue of the paper background,
+     lit from directly above so every surface agrees on one light source. */
+  --shadow-subtle: 0 1px 2px 0 rgb(58 40 26 / 0.05);
+  --shadow-medium: 0 3px 6px -2px rgb(58 40 26 / 0.08), 0 1px 3px 0 rgb(58 40 26 / 0.05);
+  --shadow-large: 0 12px 28px -8px rgb(58 40 26 / 0.14), 0 4px 10px -4px rgb(58 40 26 / 0.07);
+  --shadow-overlay: 0 28px 60px -16px rgb(38 26 16 / 0.24), 0 10px 22px -10px rgb(38 26 16 / 0.12);
+  --shadow-product-hover: 0 18px 36px -12px rgb(58 40 26 / 0.18), 0 6px 12px -6px rgb(58 40 26 / 0.08);
+
+  /* z-index scale — no more magic 9999 */
+  --z-base: 0;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+/* CodingThailand palette — warm paper, one clay accent.
+   Every neutral is tinted with the same warm hue so nothing reads cold,
+   and no accent goes past ~60% saturation. */
+:root {
+  --background: #FAF7F2;
+  --foreground: #1C1815;
+  --card: #FEFCF9;
+  --card-foreground: #1C1815;
+  --popover: #FEFCF9;
+  --popover-foreground: #1C1815;
+  --primary: #A9482B;
+  --primary-foreground: #FDF9F4;
+  --primary-hover: #8E3A21;
+  --primary-active: #75301B;
+  --secondary: #EBE2D4;
+  --secondary-foreground: #34291F;
+  --tertiary: #B08430;
+  --tertiary-foreground: #241905;
+  --muted: #F2ECE3;
+  --muted-foreground: #6D6157;
+  --accent: #F4EAE0;
+  --accent-foreground: #8C3A20;
+  --success: #4F7A4A;
+  --success-foreground: #F7FAF6;
+  --warning: #A97527;
+  --warning-foreground: #FFFBF2;
+  --error: #A8382F;
+  --error-foreground: #FDF6F5;
+  --error-hover: #8C2C25;
+  --error-active: #74231D;
+  --info: #3F6480;
+  --info-foreground: #F5FAFD;
+  --destructive: #A8382F;
+  --border: #E6DCCF;
+  --input: #D5C9B8;
+  --ring: #A9482B;
+  --chart-1: #A9482B;
+  --chart-2: #6D6157;
+  --chart-3: #B08430;
+  --chart-4: #4F7A4A;
+  --chart-5: #3F6480;
+  --radius: 0.625rem;
+  --sidebar: #FEFCF9;
+  --sidebar-foreground: #1C1815;
+  --sidebar-primary: #A9482B;
+  --sidebar-primary-foreground: #FDF9F4;
+  --sidebar-accent: #F4EAE0;
+  --sidebar-accent-foreground: #8C3A20;
+  --sidebar-border: #E6DCCF;
+  --sidebar-ring: #A9482B;
+}
+
+.dark {
+  --background: #16130F;
+  --foreground: #F4EFE7;
+  --card: #1F1B16;
+  --card-foreground: #F4EFE7;
+  --popover: #1F1B16;
+  --popover-foreground: #F4EFE7;
+  --primary: #D98055;
+  --primary-foreground: #2A1108;
+  --primary-hover: #E5946C;
+  --primary-active: #C46F46;
+  --secondary: #2E2820;
+  --secondary-foreground: #EDE3D4;
+  --tertiary: #D2A44F;
+  --tertiary-foreground: #241905;
+  --muted: #26221C;
+  --muted-foreground: #A99C8C;
+  --accent: #3A2A1F;
+  --accent-foreground: #E9A583;
+  --success: #6FA268;
+  --success-foreground: #101A0E;
+  --warning: #D2A44F;
+  --warning-foreground: #241905;
+  --error: #D9776C;
+  --error-foreground: #2A0F0C;
+  --error-hover: #E68D82;
+  --error-active: #C0635A;
+  --info: #7BA3C0;
+  --info-foreground: #0E1A22;
+  --destructive: #D9776C;
+  --border: #2F2922;
+  --input: #453D33;
+  --ring: #D98055;
+  --chart-1: #D98055;
+  --chart-2: #A99C8C;
+  --chart-3: #D2A44F;
+  --chart-4: #6FA268;
+  --chart-5: #7BA3C0;
+  --sidebar: #1F1B16;
+  --sidebar-foreground: #F4EFE7;
+  --sidebar-primary: #D98055;
+  --sidebar-primary-foreground: #2A1108;
+  --sidebar-accent: #3A2A1F;
+  --sidebar-accent-foreground: #E9A583;
+  --sidebar-border: #2F2922;
+  --sidebar-ring: #D98055;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    /* the sticky header must not swallow the target of an anchor jump */
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Prices, ratings and counts sit in columns — keep the digits from dancing */
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Fine grain over the whole page. Breaks the flatness of solid fills without
+   reading as texture on its own. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  }
+}
+
+.dark .grain::after {
+  mix-blend-mode: screen;
+  opacity: 0.22;
+}
+
+/* One container for header, page and footer so every section shares an edge */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82.5rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Off-screen until a keyboard user tabs to it */
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  z-index: var(--z-toast);
+  transform: translateY(-200%);
+  transition: transform 200ms ease;
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* CodingThailand type scale.
+   Display sizes get negative tracking and tight leading so headlines read as
+   one dense block; small labels get positive tracking to stay legible. */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+@utility text-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility text-subhead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+@utility text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+@utility text-body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+/* Eyebrow label. Sentence case rather than all-caps — most of the copy here is
+   Thai, where uppercasing does nothing but the extra tracking still helps. */
+@utility text-overline {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+}
+@utility text-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
