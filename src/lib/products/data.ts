@@ -23,7 +23,7 @@ type ProductImageRow = {
 type ProductListRow = {
   id: number;
   name: string;
-  price: string | number;
+  price: string | number | null;
   product_images: ProductImageRow[] | null;
 };
 
@@ -31,13 +31,22 @@ type ProductDetailRow = {
   id: number;
   name: string;
   description: string | null;
-  price: string | number;
+  price: string | number | null;
   categories: { id: number; name: string } | null;
   product_images: ProductImageRow[] | null;
 };
 
 function mainImageName(images: ProductImageRow[] | null): string | null {
   return images?.[0]?.image_name ?? null;
+}
+
+/**
+ * `ILIKE` pattern matching `q` as a literal substring: `%`, `_` and `\` typed by
+ * the visitor are escaped. PostgREST also reads `*` as `%` and offers no escape
+ * for it, so it is narrowed to the single-character wildcard.
+ */
+function containsPattern(q: string): string {
+  return `%${q.replace(/[\\%_]/g, "\\$&").replaceAll("*", "_")}%`;
 }
 
 /** PostgREST error code for an offset beyond the last row a filter can match. */
@@ -50,7 +59,7 @@ async function countProducts(
   let query = client.from("products").select("id", { count: "exact", head: true });
 
   if (params.q) {
-    query = query.ilike("name", `%${params.q}%`);
+    query = query.ilike("name", containsPattern(params.q));
   }
   if (params.categoryId) {
     query = query.eq("category_id", params.categoryId);
@@ -80,16 +89,17 @@ export async function getProductListing(
     .limit(1, { foreignTable: "product_images" });
 
   if (params.q) {
-    query = query.ilike("name", `%${params.q}%`);
+    query = query.ilike("name", containsPattern(params.q));
   }
   if (params.categoryId) {
     query = query.eq("category_id", params.categoryId);
   }
 
   if (params.sort === "price_asc") {
-    query = query.order("price", { ascending: true }).order("id", { ascending: true });
+    query = query.order("price", { ascending: true, nullsFirst: false }).order("id", { ascending: true });
   } else if (params.sort === "price_desc") {
-    query = query.order("price", { ascending: false }).order("id", { ascending: true });
+    // Postgres puts NULLs first on DESC, which would rank unpriced products highest.
+    query = query.order("price", { ascending: false, nullsFirst: false }).order("id", { ascending: true });
   } else {
     query = query.order("id", { ascending: true });
   }

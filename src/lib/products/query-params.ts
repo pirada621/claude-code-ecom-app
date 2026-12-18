@@ -13,19 +13,28 @@ export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 const MAX_QUERY_LENGTH = 100;
 
+/** Largest value of a Postgres `int4`; anything above it makes the query fail. */
+const MAX_INT4 = 2_147_483_647;
+
 function firstValue(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
 function parsePositiveInt(value: string | undefined): number | null {
-  if (value === undefined) return null;
+  // Plain digits only: `Number()` alone would also accept "1e3", "0x10" or " 5 ".
+  if (value === undefined || !/^\d+$/.test(value)) return null;
   const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+  return parsed > 0 && parsed <= MAX_INT4 ? parsed : null;
+}
+
+function normalizeQuery(value: string | null | undefined): string {
+  // Postgres text cannot hold NUL, so `?q=%00` would otherwise fail the query.
+  return (value ?? "").replaceAll("\0", "").trim().slice(0, MAX_QUERY_LENGTH);
 }
 
 /** Never throws — malformed input just falls back to defaults. */
 export function parseListingSearchParams(raw: RawSearchParams): ListingSearchParams {
-  const q = (firstValue(raw.q) ?? "").trim().slice(0, MAX_QUERY_LENGTH);
+  const q = normalizeQuery(firstValue(raw.q));
   const categoryId = parsePositiveInt(firstValue(raw.category));
   const page = parsePositiveInt(firstValue(raw.page)) ?? 1;
 
@@ -58,7 +67,7 @@ export function buildProductsHref(base: ListingSearchParams, patch: ListingHrefP
   let pageExplicit = false;
 
   if ("q" in patch) {
-    next.q = (patch.q ?? "").trim().slice(0, MAX_QUERY_LENGTH);
+    next.q = normalizeQuery(patch.q);
   }
   if ("categoryId" in patch) {
     next.categoryId = patch.categoryId ?? null;

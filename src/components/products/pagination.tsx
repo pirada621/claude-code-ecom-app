@@ -28,7 +28,9 @@ function PageControl({
 
   if (disabled) {
     return (
+      // A bare <span> has no role, so assistive tech would ignore aria-disabled.
       <span
+        role="link"
         aria-disabled="true"
         className={cn(buttonVariants({ variant: "outline" }), "pointer-events-none opacity-40")}
       >

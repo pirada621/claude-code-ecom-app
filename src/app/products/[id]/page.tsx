@@ -49,7 +49,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
                   fill
                   sizes="(min-width: 1024px) 45vw, 92vw"
                   className="object-cover"
-                  priority={image === gallery[0]}
+                  loading={image === gallery[0] ? "eager" : "lazy"}
+                  fetchPriority={image === gallery[0] ? "high" : "auto"}
                 />
               </div>
             ))
