@@ -9,6 +9,7 @@ const currencyFormatter = new Intl.NumberFormat("th-TH", {
 export function formatPrice(price: string | number | null): string {
   if (price === null) return "ไม่ระบุราคา";
 
-  const value = typeof price === "string" ? Number(price) : price;
-  return currencyFormatter.format(Number.isFinite(value) ? value : 0);
+  // Number("") is 0, so blank strings must be rejected before converting.
+  const value = typeof price === "string" ? (price.trim() === "" ? Number.NaN : Number(price)) : price;
+  return Number.isFinite(value) ? currencyFormatter.format(value) : "ไม่ระบุราคา";
 }

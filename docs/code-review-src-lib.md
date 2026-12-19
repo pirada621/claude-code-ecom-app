@@ -1,10 +1,16 @@
 # ผลรีวิว TypeScript: `src/lib`
 
 - วันที่: 2026-12-19
-- ผู้รีวิว: agent `typescript-reviewer` (อ่านอย่างเดียว ยังไม่ได้แก้โค้ด)
+- ผู้รีวิว: agent `typescript-reviewer` (อ่านอย่างเดียว)
 - ขอบเขต: ไฟล์ TypeScript ทั้ง 12 ไฟล์ใน `src/lib`
 
-## ผลตรวจ
+## สถานะการแก้ไข (2026-12-19)
+
+- แก้แล้ว: ข้อ 1 (`formatPrice`) และ ESLint ignore `.agents/**`
+- หลังแก้: `npm test` ผ่าน 78/78, `tsc --noEmit` ผ่าน, `npm run lint` ผ่าน
+- ยังไม่ได้แก้: ข้อ 2-11
+
+## ผลตรวจก่อนแก้ไข
 
 - `tsc --noEmit`: ผ่าน
 - `npm run lint`: ไม่ผ่าน (51 errors, 1833 warnings) ทั้งหมดอยู่ใน `.agents/skills/design-taste-frontend/assets/` ไม่มีรายการใน `src/lib`

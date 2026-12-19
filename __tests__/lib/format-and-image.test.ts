@@ -20,3 +20,9 @@ test("formatPrice: ไม่มีราคาแสดง 'ไม่ระบ�
   expect(formatPrice(null)).toBe("ไม่ระบุราคา");
   expect(formatPrice(0)).toBe("฿0.00");
 });
+
+test("formatPrice: ค่าว่างหรือค่าที่ไม่ใช่ตัวเลขแสดง 'ไม่ระบุราคา'", () => {
+  for (const invalid of ["", "   ", "abc", "NaN", Number.NaN, Number.POSITIVE_INFINITY]) {
+    expect(formatPrice(invalid)).toBe("ไม่ระบุราคา");
+  }
+});
