@@ -81,25 +81,26 @@ export function NewsletterForm() {
         </Button>
       </div>
 
-      {message && (
-        <p
-          id={messageId}
-          role="status"
-          aria-live="polite"
-          className={
-            isInvalid
-              ? "mt-2.5 flex items-start gap-1.5 text-sm text-error"
-              : "mt-2.5 flex items-start gap-1.5 text-sm text-success"
-          }
-        >
-          {isInvalid ? (
-            <WarningCircleIcon className="mt-0.5 size-4 shrink-0" />
-          ) : (
-            <CheckIcon className="mt-0.5 size-4 shrink-0" />
-          )}
-          {message}
-        </p>
-      )}
+      {/* Always mounted so screen readers announce text that lands in it */}
+      <div role="status" aria-live="polite">
+        {message && (
+          <p
+            id={messageId}
+            className={
+              isInvalid
+                ? "mt-2.5 flex items-start gap-1.5 text-sm text-error"
+                : "mt-2.5 flex items-start gap-1.5 text-sm text-success"
+            }
+          >
+            {isInvalid ? (
+              <WarningCircleIcon className="mt-0.5 size-4 shrink-0" />
+            ) : (
+              <CheckIcon className="mt-0.5 size-4 shrink-0" />
+            )}
+            {message}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

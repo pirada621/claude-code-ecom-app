@@ -48,36 +48,38 @@ export function ContactForm() {
     <div className="rounded-lg border border-border bg-card p-6 shadow-subtle sm:p-8">
       <h2 className="font-heading text-xl font-medium text-foreground">ส่งข้อความถึงเรา</h2>
 
-      {showBanner && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={cn(
-            "mt-4 flex items-start gap-2 rounded-md border px-4 py-3 text-sm",
-            state.status === "success"
-              ? "border-success/20 bg-success/10 text-success"
-              : "border-error/20 bg-error/10 text-error"
-          )}
-        >
-          {state.status === "success" ? (
-            <CheckCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-          ) : (
-            <WarningCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-          )}
-          <p>
-            {state.message}
-            {state.status === "error" && (
-              <>
-                {" "}
-                ติดต่อเราโดยตรงที่{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium underline underline-offset-2">
-                  {SUPPORT_EMAIL}
-                </a>
-              </>
+      {/* The live region stays mounted while empty: screen readers often skip
+          a region that appears in the DOM with its text already inside. */}
+      <div role="status" aria-live="polite">
+        {showBanner && (
+          <div
+            className={cn(
+              "mt-4 flex items-start gap-2 rounded-md border px-4 py-3 text-sm",
+              state.status === "success"
+                ? "border-success/20 bg-success/10 text-success"
+                : "border-error/20 bg-error/10 text-error"
             )}
-          </p>
-        </div>
-      )}
+          >
+            {state.status === "success" ? (
+              <CheckCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+            ) : (
+              <WarningCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+            )}
+            <p>
+              {state.message}
+              {state.status === "error" && (
+                <>
+                  {" "}
+                  ติดต่อเราโดยตรงที่{" "}
+                  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium underline underline-offset-2">
+                    {SUPPORT_EMAIL}
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        )}
+      </div>
 
       <form ref={formRef} action={formAction} noValidate className="mt-6 flex flex-col gap-5">
         {TEXT_FIELDS.map(({ field, label, type, maxLength, autoComplete }) => {
