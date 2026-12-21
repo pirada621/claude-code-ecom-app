@@ -3,29 +3,19 @@ import Link from "next/link";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { SocialLinks } from "@/components/social-links";
 import { Separator } from "@/components/ui/separator";
+import type { ProductCategory } from "@/lib/products/types";
 
 // Two columns, not four. Everything that used to be a third column of
 // company links now lives in the legal row where people actually look for it.
-const footerColumns = [
-  {
-    title: "Shop",
-    links: [
-      { label: "New Arrivals", href: "/collections/new" },
-      { label: "Women", href: "/collections/women" },
-      { label: "Men", href: "/collections/men" },
-      { label: "Sale", href: "/collections/sale" },
-    ],
-  },
-  {
-    title: "Help",
-    links: [
-      { label: "Track Order", href: "/orders" },
-      { label: "Shipping", href: "/help/shipping" },
-      { label: "Returns", href: "/help/returns" },
-      { label: "Contact Us", href: "/contact" },
-    ],
-  },
-];
+const helpColumn = {
+  title: "Help",
+  links: [
+    { label: "Track Order", href: "/orders" },
+    { label: "Shipping", href: "/help/shipping" },
+    { label: "Returns", href: "/help/returns" },
+    { label: "Contact Us", href: "/contact" },
+  ],
+};
 
 const legalLinks = [
   { label: "About Us", href: "/about" },
@@ -34,7 +24,22 @@ const legalLinks = [
   { label: "Cookie Policy", href: "/legal/cookies" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ categories }: { categories: ProductCategory[] }) {
+  const footerColumns = [
+    {
+      title: "Shop",
+      links: [
+        { label: "New Arrivals", href: "/collections/new" },
+        ...categories.map((category) => ({
+          label: category.name,
+          href: `/collections/${category.id}`,
+        })),
+        { label: "Sale", href: "/collections/sale" },
+      ],
+    },
+    helpColumn,
+  ];
+
   return (
     <footer className="border-t border-border bg-background">
       <div className="container-page py-16 lg:py-20">

@@ -2,7 +2,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { ListingSearchParams } from "@/lib/products/query-params";
-import type { ProductCategory, ProductDetail, ProductListResult } from "@/lib/products/types";
+import type {
+  CategorySummary,
+  ProductCategory,
+  ProductDetail,
+  ProductListResult,
+} from "@/lib/products/types";
 
 export const PRODUCT_PAGE_SIZE = 12 as const;
 
@@ -24,6 +29,7 @@ type ProductListRow = {
   id: number;
   name: string;
   price: string | number | null;
+  sale_price: string | number | null;
   product_images: ProductImageRow[] | null;
 };
 
@@ -32,6 +38,7 @@ type ProductDetailRow = {
   name: string;
   description: string | null;
   price: string | number | null;
+  sale_price: string | number | null;
   categories: { id: number; name: string } | null;
   product_images: ProductImageRow[] | null;
 };
@@ -52,12 +59,23 @@ function containsPattern(q: string): string {
 /** PostgREST error code for an offset beyond the last row a filter can match. */
 const RANGE_NOT_SATISFIABLE = "PGRST103";
 
+export type ListingOptions = {
+  /** Only products with a `sale_price` (the /collections/sale listing). */
+  onSaleOnly?: boolean;
+  /** Newest products first, ignoring `params.sort` (the /collections/new listing). */
+  newestFirst?: boolean;
+};
+
 async function countProducts(
   params: Pick<ListingSearchParams, "q" | "categoryId">,
-  client: SupabaseClient
+  client: SupabaseClient,
+  options: ListingOptions
 ): Promise<number> {
   let query = client.from("products").select("id", { count: "exact", head: true });
 
+  if (options.onSaleOnly) {
+    query = query.not("sale_price", "is", null);
+  }
   if (params.q) {
     query = query.ilike("name", containsPattern(params.q));
   }
@@ -75,7 +93,8 @@ async function countProducts(
 
 export async function getProductListing(
   params: ListingSearchParams,
-  client: SupabaseClient = getSupabaseClient()
+  client: SupabaseClient = getSupabaseClient(),
+  options: ListingOptions = {}
 ): Promise<ProductListResult> {
   const page = params.page;
   const from = (page - 1) * PRODUCT_PAGE_SIZE;
@@ -83,11 +102,14 @@ export async function getProductListing(
 
   let query = client
     .from("products")
-    .select("id, name, price, product_images(id, image_name, created_at)", { count: "exact" })
+    .select("id, name, price, sale_price, product_images(id, image_name, created_at)", { count: "exact" })
     .order("created_at", { foreignTable: "product_images", ascending: true, nullsFirst: false })
     .order("id", { foreignTable: "product_images", ascending: true })
     .limit(1, { foreignTable: "product_images" });
 
+  if (options.onSaleOnly) {
+    query = query.not("sale_price", "is", null);
+  }
   if (params.q) {
     query = query.ilike("name", containsPattern(params.q));
   }
@@ -95,7 +117,9 @@ export async function getProductListing(
     query = query.eq("category_id", params.categoryId);
   }
 
-  if (params.sort === "price_asc") {
+  if (options.newestFirst) {
+    query = query.order("created_at", { ascending: false }).order("id", { ascending: false });
+  } else if (params.sort === "price_asc") {
     query = query.order("price", { ascending: true, nullsFirst: false }).order("id", { ascending: true });
   } else if (params.sort === "price_desc") {
     // Postgres puts NULLs first on DESC, which would rank unpriced products highest.
@@ -111,7 +135,7 @@ export async function getProductListing(
     // a failure — fall back to a plain count so the UI can offer a way back
     // to page 1 instead of showing a generic error.
     if (error.code === RANGE_NOT_SATISFIABLE) {
-      const totalItems = await countProducts(params, client);
+      const totalItems = await countProducts(params, client, options);
       return {
         items: [],
         totalItems,
@@ -132,6 +156,7 @@ export async function getProductListing(
       id: row.id,
       name: row.name,
       price: row.price,
+      salePrice: row.sale_price,
       mainImageName: mainImageName(row.product_images),
     })),
     totalItems,
@@ -153,6 +178,55 @@ export async function getCategories(
   return (data ?? []) as ProductCategory[];
 }
 
+export async function getCategory(
+  id: number,
+  client: SupabaseClient = getSupabaseClient()
+): Promise<ProductCategory | null> {
+  const { data, error } = await client.from("categories").select("id, name").eq("id", id).maybeSingle();
+
+  if (error) {
+    throw new ProductQueryError("Failed to load category", error);
+  }
+
+  return (data as ProductCategory | null) ?? null;
+}
+
+type CategorySummaryRow = {
+  id: number;
+  name: string;
+  total: Array<{ count: number }> | null;
+  first: Array<{ product_images: ProductImageRow[] | null }> | null;
+};
+
+/** Categories with their product count and a representative image (for tiles). */
+export async function getCategorySummaries(
+  client: SupabaseClient = getSupabaseClient()
+): Promise<CategorySummary[]> {
+  const { data, error } = await client
+    .from("categories")
+    .select("id, name, total:products(count), first:products(product_images(id, image_name, created_at))")
+    .order("id", { ascending: true })
+    .order("id", { foreignTable: "first", ascending: true })
+    .limit(1, { foreignTable: "first" });
+
+  if (error) {
+    throw new ProductQueryError("Failed to load category summaries", error);
+  }
+
+  return ((data ?? []) as unknown as CategorySummaryRow[]).map((row) => {
+    const images = [...(row.first?.[0]?.product_images ?? [])].sort(
+      (a, b) => (a.created_at ?? "").localeCompare(b.created_at ?? "") || a.id - b.id
+    );
+
+    return {
+      id: row.id,
+      name: row.name,
+      productCount: row.total?.[0]?.count ?? 0,
+      imageName: mainImageName(images),
+    };
+  });
+}
+
 export async function getProductDetail(
   id: number,
   client: SupabaseClient = getSupabaseClient()
@@ -160,7 +234,7 @@ export async function getProductDetail(
   const { data, error } = await client
     .from("products")
     .select(
-      "id, name, description, price, categories(id, name), product_images(id, image_name, created_at)"
+      "id, name, description, price, sale_price, categories(id, name), product_images(id, image_name, created_at)"
     )
     .order("created_at", { foreignTable: "product_images", ascending: true, nullsFirst: false })
     .order("id", { foreignTable: "product_images", ascending: true })
@@ -179,6 +253,7 @@ export async function getProductDetail(
     name: row.name,
     description: row.description,
     price: row.price,
+    salePrice: row.sale_price,
     category: row.categories ? { id: row.categories.id, name: row.categories.name } : null,
     images: (row.product_images ?? []).map((image) => ({
       id: image.id,

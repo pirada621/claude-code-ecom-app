@@ -19,24 +19,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { ProductCategory } from "@/lib/products/types";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { label: "New Arrivals", href: "/collections/new" },
-  { label: "Women", href: "/collections/women" },
-  { label: "Men", href: "/collections/men" },
-  { label: "Accessories", href: "/collections/accessories" },
-  { label: "Sale", href: "/collections/sale" },
-  { label: "Contact", href: "/contact" },
-];
-
-const cartCount = 3;
+// There is no cart yet, so the badge stays hidden instead of showing a made-up count.
+const cartCount = 0;
 
 const iconLink = buttonVariants({ variant: "ghost", size: "icon" });
 
-export function SiteHeader() {
+export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const navLinks = [
+    { label: "New Arrivals", href: "/collections/new" },
+    ...categories.map((category) => ({
+      label: category.name,
+      href: `/collections/${category.id}`,
+    })),
+    { label: "Sale", href: "/collections/sale" },
+    { label: "Contact", href: "/contact" },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70">
@@ -47,9 +50,9 @@ export function SiteHeader() {
         </p>
       </div>
 
-      <div className="container-page flex items-center gap-4 py-3.5">
+      <div className="container-page flex items-center gap-2 py-3.5 sm:gap-4">
         <Sheet>
-          <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" />}>
+          <SheetTrigger render={<Button variant="ghost" size="icon" className="xl:hidden" />}>
             <ListIcon />
             <span className="sr-only">Open menu</span>
           </SheetTrigger>
@@ -79,12 +82,12 @@ export function SiteHeader() {
 
         <Link
           href="/"
-          className="font-heading text-2xl leading-none font-medium tracking-tight text-foreground"
+          className="font-heading text-xl leading-none font-medium tracking-tight text-foreground sm:text-2xl"
         >
           CodingThailand
         </Link>
 
-        <nav aria-label="Main navigation" className="ml-6 hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="ml-6 hidden items-center gap-6 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -92,7 +95,7 @@ export function SiteHeader() {
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
                 // The underline grows from the left instead of appearing all at once
-                "relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100",
+                "relative py-1 text-sm whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100",
                 isActive(link.href)
                   ? "font-medium text-foreground after:scale-x-100"
                   : "text-muted-foreground"
@@ -105,7 +108,7 @@ export function SiteHeader() {
 
         <form
           role="search"
-          action="/search"
+          action="/products"
           className="ml-auto hidden max-w-xs flex-1 items-center md:flex"
         >
           <div className="relative w-full">
@@ -117,7 +120,7 @@ export function SiteHeader() {
               id="site-search"
               name="q"
               type="search"
-              placeholder="Search clothing, shoes, accessories"
+              placeholder="ค้นหาสินค้า"
               className="pl-9"
             />
           </div>
@@ -127,7 +130,7 @@ export function SiteHeader() {
             styling — <Button render={<Link/>}> would announce them as buttons */}
         <div className="ml-auto flex items-center gap-0.5 md:ml-2">
           <Link
-            href="/search"
+            href="/products"
             className={cn(iconLink, "md:hidden")}
             aria-label="Search"
           >
@@ -150,16 +153,18 @@ export function SiteHeader() {
           <Link
             href="/cart"
             className={cn(iconLink, "relative")}
-            aria-label={`Shopping cart, ${cartCount} items`}
+            aria-label={cartCount > 0 ? `Shopping cart, ${cartCount} items` : "Shopping cart"}
           >
             <ShoppingBagIcon />
-            <span
-              data-numeric
-              aria-hidden
-              className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground"
-            >
-              {cartCount}
-            </span>
+            {cartCount > 0 && (
+              <span
+                data-numeric
+                aria-hidden
+                className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground"
+              >
+                {cartCount}
+              </span>
+            )}
           </Link>
         </div>
       </div>

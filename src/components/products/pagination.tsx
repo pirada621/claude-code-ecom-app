@@ -49,9 +49,12 @@ function PageControl({
 export function ProductPagination({
   current,
   totalPages,
+  buildHref = (page) => buildProductsHref(current, { page }),
 }: {
   current: ListingSearchParams;
   totalPages: number;
+  /** Override for listings that don't live at `/products` (e.g. `/collections/sale`). */
+  buildHref?: (page: number) => string;
 }) {
   if (totalPages <= 1) return null;
 
@@ -61,7 +64,7 @@ export function ProductPagination({
   return (
     <nav aria-label="แบ่งหน้าสินค้า" className="flex items-center justify-between gap-4">
       <PageControl
-        href={buildProductsHref(current, { page: current.page - 1 })}
+        href={buildHref(current.page - 1)}
         disabled={isFirstPage}
         label="ก่อนหน้า"
         icon={<CaretLeftIcon data-icon="inline-start" />}
@@ -73,7 +76,7 @@ export function ProductPagination({
       </p>
 
       <PageControl
-        href={buildProductsHref(current, { page: current.page + 1 })}
+        href={buildHref(current.page + 1)}
         disabled={isLastPage}
         label="ถัดไป"
         icon={<CaretRightIcon data-icon="inline-end" />}

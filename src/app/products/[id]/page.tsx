@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format/currency";
 import { getProductDetail } from "@/lib/products/data";
 import { resolveProductImageUrl } from "@/lib/products/image";
 import { parsePositiveIntParam } from "@/lib/products/query-params";
+import { getDiscountPercent } from "@/lib/products/sale";
 
 type Params = { id: string };
 
@@ -31,6 +33,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
   if (!product) notFound();
 
   const gallery = product.images.length > 0 ? product.images : null;
+  const discountPercent = getDiscountPercent(product.price, product.salePrice);
 
   return (
     <section className="container-page py-10 lg:py-14">
@@ -72,9 +75,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
             <p className="text-overline text-muted-foreground">{product.category.name}</p>
           )}
           <h1 className="text-headline mt-2 text-foreground">{product.name}</h1>
-          <p data-numeric className="mt-4 font-mono text-2xl font-medium text-foreground">
-            {formatPrice(product.price)}
-          </p>
+          {discountPercent !== null ? (
+            <p data-numeric className="mt-4 flex flex-wrap items-baseline gap-x-3 font-mono">
+              <span className="text-2xl font-medium text-error">{formatPrice(product.salePrice)}</span>
+              <span className="text-base text-muted-foreground">
+                <span className="sr-only">ราคาเดิม </span>
+                <s>{formatPrice(product.price)}</s>
+              </span>
+              <Badge variant="destructive">ลด {discountPercent}%</Badge>
+            </p>
+          ) : (
+            <p data-numeric className="mt-4 font-mono text-2xl font-medium text-foreground">
+              {formatPrice(product.price)}
+            </p>
+          )}
 
           {product.description && (
             <p className="mt-6 max-w-[60ch] text-body text-muted-foreground">{product.description}</p>

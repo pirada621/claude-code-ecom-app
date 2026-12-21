@@ -3,13 +3,16 @@ import type { Metadata } from "next";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { buttonVariants } from "@/components/ui/button";
-import { categories } from "@/lib/mock-data";
+import { getCategories } from "@/lib/products/data";
 
 export const metadata: Metadata = {
   title: "ไม่พบหน้าที่คุณกำลังหา",
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  // Suggestions come from the real categories; skip them if they cannot be loaded.
+  const categories = await getCategories().catch(() => []);
+
   return (
     // grain lives on the full-bleed element — on the padded container it would
     // draw a visible seam where the texture stops
@@ -43,24 +46,26 @@ export default function NotFound() {
             </Link>
           </div>
 
-          <div className="mt-14 border-t border-border pt-8">
-            <h2 className="text-overline text-muted-foreground">
-              เริ่มจากตรงนี้ก็ได้
-            </h2>
-            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {categories.map((category) => (
-                <li key={category.id}>
-                  <Link
-                    href={`/collections/${category.id}`}
-                    className="group flex items-center justify-between border-b border-border py-2.5 text-sm text-foreground transition-colors hover:text-primary"
-                  >
-                    {category.name}
-                    <ArrowRightIcon className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {categories.length > 0 && (
+            <div className="mt-14 border-t border-border pt-8">
+              <h2 className="text-overline text-muted-foreground">
+                เริ่มจากตรงนี้ก็ได้
+              </h2>
+              <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {categories.map((category) => (
+                  <li key={category.id}>
+                    <Link
+                      href={`/collections/${category.id}`}
+                      className="group flex items-center justify-between border-b border-border py-2.5 text-sm text-foreground transition-colors hover:text-primary"
+                    >
+                      {category.name}
+                      <ArrowRightIcon className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>

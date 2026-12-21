@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getCategories } from "@/lib/products/data";
 
 // CodingThailand type stack: Fraunces for editorial headlines, Geist for body copy,
 // Geist Mono for prices and order numbers. None of the latin faces ship Thai
@@ -41,6 +42,11 @@ const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai"],
   variable: "--font-thai-sans",
 });
+
+// The menus read categories from Supabase, and static pages would otherwise
+// freeze them at build time. Re-fetch at most once an hour so a new category
+// shows up without a redeploy.
+export const revalidate = 3600;
 
 const siteUrl = "https://codingthailand.example.com";
 
@@ -85,11 +91,15 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // The menus are built from the real categories. A Supabase outage must not take
+  // every page down with it, so fall back to menus without category links.
+  const categories = await getCategories().catch(() => []);
+
   return (
     <html
       lang="th"
@@ -112,11 +122,11 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <SiteHeader />
+          <SiteHeader categories={categories} />
           <main id="main" className="flex flex-1 flex-col">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter categories={categories} />
         </TooltipProvider>
       </body>
     </html>

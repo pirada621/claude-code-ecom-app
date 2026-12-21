@@ -11,8 +11,14 @@ import {
 
 import { buttonVariants } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
-import { categories, heroSlide, perks, products, promo, stories } from "@/lib/mock-data";
+import { getCategorySummaries } from "@/lib/products/data";
+import { resolveProductImageUrl } from "@/lib/products/image";
+import type { CategorySummary } from "@/lib/products/types";
+import { heroSlide, perks, products, promo, stories } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+
+// Category tiles come from Supabase; see the matching note in layout.tsx.
+export const revalidate = 3600;
 
 const perkIcons = {
   truck: PackageIcon,
@@ -21,9 +27,11 @@ const perkIcons = {
   support: ChatCircleDotsIcon,
 };
 
-export default function Home() {
+export default async function Home() {
   const featured = products.slice(0, 4);
   const trending = products.slice(4, 8);
+  // Real categories from the database; the section is hidden if they cannot be loaded.
+  const categories = await getCategorySummaries().catch(() => []);
   const [lead, ...rest] = categories;
 
   return (
@@ -129,45 +137,42 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── Categories: one lead tile, five supporting ───────────────────── */}
-      <section className="container-page pt-20 pb-24 lg:pt-24 lg:pb-28">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-overline text-muted-foreground">หมวดหมู่</p>
-            <h2 className="text-headline mt-3 text-foreground">เริ่มจากสิ่งที่คุณกำลังมองหา</h2>
+      {/* ── Categories: one lead tile, the rest supporting ───────────────── */}
+      {lead && (
+        <section className="container-page pt-20 pb-24 lg:pt-24 lg:pb-28">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-overline text-muted-foreground">หมวดหมู่</p>
+              <h2 className="text-headline mt-3 text-foreground">เริ่มจากสิ่งที่คุณกำลังมองหา</h2>
+            </div>
+            <Link
+              href="/products"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+            >
+              ดูสินค้าทั้งหมด
+              <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </div>
-          <Link
-            href="/collections"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
-          >
-            ดูทุกหมวดหมู่
-            <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
 
-        {/* 1 tall lead tile + 4 small + 1 full-width band = every cell filled,
-            without falling back to six identical squares */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,15rem)_11rem]">
-          <CategoryTile
-            category={lead}
-            className="lg:col-span-2 lg:row-span-2"
-            sizes="(min-width: 1024px) 46vw, (min-width: 640px) 50vw, 100vw"
-            priority
-          />
-          {rest.map((category, index) => (
+          {/* 1 tall lead tile + 4 small tiles fill a 4×2 grid; any further
+              categories simply continue on new rows */}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[15rem] lg:grid-rows-[repeat(2,15rem)]">
             <CategoryTile
-              key={category.id}
-              category={category}
-              className={index === rest.length - 1 ? "lg:col-span-4" : undefined}
-              sizes={
-                index === rest.length - 1
-                  ? "(min-width: 1024px) 92vw, (min-width: 640px) 50vw, 100vw"
-                  : "(min-width: 1024px) 23vw, (min-width: 640px) 50vw, 100vw"
-              }
+              category={lead}
+              className="lg:col-span-2 lg:row-span-2"
+              sizes="(min-width: 1024px) 46vw, (min-width: 640px) 50vw, 100vw"
+              priority
             />
-          ))}
-        </div>
-      </section>
+            {rest.map((category) => (
+              <CategoryTile
+                key={category.id}
+                category={category}
+                sizes="(min-width: 1024px) 23vw, (min-width: 640px) 50vw, 100vw"
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ── Featured: heading sticks to the left while the grid scrolls ──── */}
       <section className="border-y border-border bg-muted/40">
@@ -181,7 +186,7 @@ export default function Home() {
               เราเลือกจากยอดสั่งซ้ำและรีวิวหลังใช้งานสามเดือน ไม่ใช่จากยอดขายรวมอย่างเดียว
             </p>
             <Link
-              href="/collections/featured"
+              href="/products"
               className={cn(buttonVariants({ variant: "outline" }), "mt-7")}
             >
               ดูสินค้าแนะนำทั้งหมด
@@ -234,7 +239,7 @@ export default function Home() {
             <h2 className="text-headline mt-3 text-foreground">คนสั่งซ้ำมากที่สุดใน 30 วัน</h2>
           </div>
           <Link
-            href="/collections/trending"
+            href="/products"
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
           >
             ดูทั้งหมด
@@ -262,13 +267,6 @@ export default function Home() {
               <p className="text-overline text-muted-foreground">บันทึกของร้าน</p>
               <h2 className="text-headline mt-3 text-foreground">เรื่องที่อยู่หลังสินค้า</h2>
             </div>
-            <Link
-              href="/journal"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
-            >
-              อ่านทั้งหมด
-              <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
           </div>
 
           <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
@@ -277,7 +275,8 @@ export default function Home() {
                 key={story.id}
                 className={index === 1 ? "group md:mt-16" : "group"}
               >
-                <Link href={`/journal/${story.id}`} className="block">
+                {/* No journal pages exist yet, so these are plain cards, not links */}
+                <div className="block">
                   <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-muted">
                     <Image
                       src={story.image}
@@ -288,7 +287,7 @@ export default function Home() {
                     />
                   </div>
                   <p className="text-overline mt-5 text-primary">{story.kicker}</p>
-                  <h3 className="text-subhead mt-2.5 text-foreground underline-offset-4 group-hover:underline">
+                  <h3 className="text-subhead mt-2.5 text-foreground">
                     {story.title}
                   </h3>
                   <p className="mt-3 max-w-[52ch] text-body-sm text-muted-foreground">
@@ -301,7 +300,7 @@ export default function Home() {
                     <span aria-hidden> · </span>
                     <span data-numeric>อ่าน {story.readingMinutes} นาที</span>
                   </p>
-                </Link>
+                </div>
               </article>
             ))}
           </div>
@@ -317,7 +316,7 @@ function CategoryTile({
   sizes,
   priority,
 }: {
-  category: (typeof categories)[number];
+  category: CategorySummary;
   className?: string;
   sizes: string;
   priority?: boolean;
@@ -328,8 +327,8 @@ function CategoryTile({
       className={`group relative isolate flex min-h-56 overflow-hidden rounded-2xl bg-muted transition-shadow duration-200 hover:shadow-large focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${className ?? ""}`}
     >
       <Image
-        src={category.image}
-        alt={category.imageAlt}
+        src={resolveProductImageUrl(category.imageName)}
+        alt=""
         fill
         priority={priority}
         sizes={sizes}
@@ -345,7 +344,7 @@ function CategoryTile({
             {category.name}
           </p>
           <p data-numeric className="mt-0.5 text-xs text-white/70">
-            {category.itemCount} รายการ
+            {category.productCount} รายการ
           </p>
         </div>
         <ArrowUpRightIcon className="size-5 shrink-0 text-white/80 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
