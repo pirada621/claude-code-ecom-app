@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4281ab5945e509d2a3e1a89432f44df01ec07dd57db78609e9fab503481bf894",
+  "claims": [
+    {
+      "id": "claim_1de0d0767228472c980907309efd94a2",
+      "statement": "Listing URL parameters are parsed defensively and never throw: q is NUL-stripped, trimmed and capped at 100 characters; category and page must be digit-only positive int4 values (page defaults to 1); sort must be price_asc or price_desc, else null; repeated parameters use the first value.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/query-params.ts#L14-L49",
+          "version": "repo-lines-v1:sha256:4b0be6861f4e20eb6d48d528cadd028d00891bd379ff053f60461be825348cd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YTQ2MTA2YWIxYjBiMmI2ODI2NWMxYzgxMmMwNzlhYzU4NDJmMTViZDYxOWEyZmRlMjRmM2UwNWJkMTVjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Nzk4NjliYzBhZWNmMjJlY2M4NjE5ZGUwMWViMDE4MDc4MDJlZTUzOTUwY2NjYzFjMGMyZTI2MGMxZWFjNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlN2RiM2IyOTgzMjA1MDg3ZjI5YjkxN2NiZjQzNjNlZWY4MGRlMWJmNjkyNmY4ZWIxOTVmOTFkNTRmNDY0NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZWQxZGE3ODQ4OTVlYzM5MWYxOTU5MGI5ZGJiNzg4ZGU3ZDE2YzYwNzNiNTM0OWMyM2I4NWQxNzI4ZmU4ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c90e91822b3c47cabcc405b6f9548551",
+      "statement": "getProductListing issues one products query with an exact count and an embedded product_images list limited to one oldest image, paginated with a fixed page size of 12 via range().",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L7-L7",
+          "version": "repo-lines-v1:sha256:43029b7cf95ce5bb8b59e7a1af547b6b86f3f72a876a57261258cb1536fcc608:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMwMjliN2NmOTVjZTViYjhiNTllN2ExYWY1NDdiNmI4NmYzZjcyYTg3NmE1NzI2MTI1OGNiMTUzNmZjYzYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMwMjliN2NmOTVjZTViYjhiNTllN2ExYWY1NDdiNmI4NmYzZjcyYTg3NmE1NzI2MTI1OGNiMTUzNmZjYzYwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDVmYzgxMTYyZTYwZmRhMzBjZDkxNDg4MjFjODBkMDJkMGJjYjUwM2UyYmEzOWZmMWEzNjFjM2QxMzBmYTNiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhiZjFjMTUxNGI1NTk2MDY2OTUwYjIxOGEwODQ0MjE2NTRhYTUzMjM2M2JhYjk4M2RlOWMyYTliZjdjMWVhYyJ9"
+        },
+        {
+          "resource": "repo://src/lib/products/data.ts#L76-L107",
+          "version": "repo-lines-v1:sha256:cc90b9a5e7c99d7c2636e5f5bae2f4ed4e68a6f14342ad84f6d2884039a1002b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OGI3MTkyMjUyOTc3ZTA0YjNhZDcxNDVjMjMwZWIxYjg1NDQwNjJiYjc1Y2Q1ZjlmOGUxNjIzYjZiMzEzMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmQ4N2QxNWE2NDVhODY1ODNhYzZkZTQ1NjA1MGMwMDc5Nzc4MzExY2JlMTdlOTc4YjYyYTUzMWM0Zjk5NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MjFlOTcwMTEzZDQ2ZTI1YzZiMzM0NTNhNTViZTA3ZjM2Y2E1NjMxYzVmMWI0YmIxMGVhNWY4NzNlNGIzMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlODRmZTE1ZGUzNzgxYjUwNWFiNDRkMTFlZDQxNzNjOTY5YTUzMmZmYzE4ODdkYTYyOWQ5ZDcyYzc4MjZiYzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74b2709e644b4828b7f4789330f52b7a",
+      "statement": "Search input is matched as a literal substring: backslash, % and _ are escaped and * is rewritten to _ because PostgREST gives no escape for it.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L42-L50",
+          "version": "repo-lines-v1:sha256:8bb7b4e5866038e16e72b316a77db0ebaf4c1a3eb1f1431843c5b77b73df6fe8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIyZmFhNTM1YmQyZWEzZDUyZTc0MWVkNDU0NDM1YjdmZTQ5ZTgzNTg2ZTk0M2Q5OGQ4MmJiZmIyNGQxZjVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVkYWU4MWM5MjRlNzk1NzM1ZDcyNjUyNzRlZGJkMmYzNzA2Yjk1ZjA0NzliZjJlZmIzYzlhZjA3ODhlMThhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg4YTNmYTFjYWY2YWNmNzg1Njk3Mjc3ZDMwNDU2OGIwODRkNDQxMzkyODQ3MTk4OTRmZWRjMTJkOWNlZmMyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_88c18e8800ed4523a8d3f895340a1d8c",
+      "statement": "Price sorting places NULL prices last in both directions and breaks ties by id; unsorted listings are ordered by id.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L96-L105",
+          "version": "repo-lines-v1:sha256:45ff318d6f4a720431f2447508af56395ea134e18d06259c8fe9c4e1c22411da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzQ1MTgwMTA1YjBjNjZhNzdkYWQ1MWJiMzc5MDFhMzczMmM5NjU0YmE0ZGUzOTgxZjgxZTE4MTc1MjQ4YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzQ1MTgwMTA1YjBjNjZhNzdkYWQ1MWJiMzc5MDFhMzczMmM5NjU0YmE0ZGUzOTgxZjgxZTE4MTc1MjQ4YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YWQ5ZDQxNDAyNTM0MGJkNzk0NGJiN2ZhNjc4NjJmYTgzMzZhNzMyOGU1OTllN2YxZjc0ZTRhNDRhZWJjNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZTI1MzI4MTcyZjk2NGZhMWI2MTNiY2ZjNzhmMTE5ZDcyYTVjODE0Njc4MGE2NGRhOTRlODVmN2MzNDE4OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_62936cf60cdf408d94a01babe918d3be",
+      "statement": "A PGRST103 error for an out-of-range page is converted into an empty result with true totals from a head count query using the same filters; any other error becomes ProductQueryError with the original as cause.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L107-L124",
+          "version": "repo-lines-v1:sha256:119dc5994152562abe02b3c0a4540b4ce0657d40c521063104427e4da2eb6162:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmQ4N2QxNWE2NDVhODY1ODNhYzZkZTQ1NjA1MGMwMDc5Nzc4MzExY2JlMTdlOTc4YjYyYTUzMWM0Zjk5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzQ1MTgwMTA1YjBjNjZhNzdkYWQ1MWJiMzc5MDFhMzczMmM5NjU0YmE0ZGUzOTgxZjgxZTE4MTc1MjQ4YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMTVkODRmNjk4YmQ1MWI0MTI1OTUxMWVjNDE3NzY0MGFjYzc5NDA0YTI2YWI1YmY1YjA1ZTY0MWM0MzU1MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMDkxMjVhOTZjNWNmYTQ4YzY3Zjk2ODQ5YTc3MDAxMjlhZmM3MzgwZTczZjdmOGY5NzM3NzQ2YTMyM2JiOTQifQ"
+        },
+        {
+          "resource": "repo://src/lib/products/data.ts#L53-L74",
+          "version": "repo-lines-v1:sha256:58f57470ec979434b904a26c1fbc54b453fd97bb5346d4c2dbfbaa1fbd1ccc29:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZTkwZmNlNjg0NGZiMGYyNWFjNmY4MzZkZDk5ODIyOTViM2VmZmQxODkwZmVkNWVjY2I0OGJjNjlmOGRhNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYmIzOWIwODJhOTUzMzgyZGNjYWFmM2NkZmY3MWZjZjE1ZjQxN2U4ODFmYjk2MDk5MzZlNDg2ZjgyNTRlZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmYjZjY2Q0NTE5YTkzZTJiZTY0ZTM1MzI4NDVjNjU2ZGJhNTU1NjY4OGViYzJkNGExODI1OThkZDFlOTEzNWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_805de142517c402287f671ace3850274",
+      "statement": "buildProductsHref is the single href builder: it omits default values, and resets page to 1 whenever q, category or sort changes unless a page is explicitly given.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/query-params.ts#L58-L94",
+          "version": "repo-lines-v1:sha256:2b4a17cafe2a8dd3241bb3d17c931d2126c92b8d701a605224e5a43c5e9bc7e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMmMwYmM1MjE0N2UxMWZhZjRjNDdmM2UwN2FmNDgyMjdkYzhjMDQ1NzQxNDZlYWEyYjEwZjhhNTc3YTU2YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NWVmMDczMGYwODFjY2U1YjZiODNkMjcwMjdiMjZjY2E2Y2U0M2M2NjUzMTNjYzM0MGU0MWVmY2JkZjNjN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34bbbd7783204fe1b95195677cadb4db",
+      "statement": "resolveListingEmptyReason maps results to five empty-state reasons, flagging page-out-of-range when items exist but the page exceeds total pages.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/products/empty-state.tsx#L6-L27",
+          "version": "repo-lines-v1:sha256:4a42867b0b00365ae0afe306c54ac8f40989ff421a9fe2e41b9ffe4fee01580e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMjdkYWU4MTNhZTQ2MjMyNDA5ZmNiNzRjN2U5NmFhMDlmNzdjYzUxMGE4Y2RkYzIwMTdlNThjZTAzYTFiMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYTRkYjg1ZWNiMzJmN2IwZjg5MDYxMjVjZTk2ZmQ1MDJmOGEzZTJmZDUyMTNlZDcwYWQwMGU3NGZiNzlmZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OWE5OGZhZmMwYzA3ZGY2MzZhMmYwMGI5ODY2NmU4YWJkYzEyMTBmZjNjYjAzYjdkYWUzNDkwOTk3NDM2OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_403331e04fd1401e854e6820c022d25a",
+      "statement": "ProductSearchForm intercepts submit and navigates via router.push with buildProductsHref, keeping action=/products as a no-JavaScript fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/products/product-search-form.tsx#L11-L25",
+          "version": "repo-lines-v1:sha256:f80f8fc80eef9eff8255e99ae170e5066549db8b72eea39fe2f1e13c52c9755c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNTVhZTc0MDU5NWNiZmY2ZTM1NzZmY2QxNGVjOWMzNTNmMWFjN2JlZDMyMmFkN2MxMDRlZjc5ZmNlMmJiOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YTkyYjJjOWM2ZTBhNTM4YWYwNWI2ZTVlZDdjOTIxNDNlMzA1ODZmNzQ5NWY3MWIzM2E4MGY2OTk0MDE0ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjgwOTc4MTc4YTVkNDcxZDA2M2I1YWY5OGM4YmJmM2I5YWU2YjRiNWY4YzU1OWQ5NDU3YWVkN2VmYmVjNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNmE5ZjViNjA1MTViYzkyODRhZmJkOTY0NzM5ZGZlYzhjNTRlODNkMWFmYzU0MmQ3ZGI4OGU4ZTY4MDk4YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7978ff63cb204294bb52bc3784b83ca6",
+      "statement": "The pagination control renders disabled previous/next as an aria-disabled role=link span and renders nothing when there is one page or fewer.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/products/pagination.tsx#L29-L40",
+          "version": "repo-lines-v1:sha256:25d379626ee95a892ea6b57d10156be20c00fc6ba186df91fa8c9b8c0bff5e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZjZkNTdkM2M5MTNjNjVmYjM0ZmZhYmY4OGIzMzNhYjBlZThlMzFlNjIyY2NkYmY4MWEwMDdjNjRmZGM1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzQ1MTgwMTA1YjBjNjZhNzdkYWQ1MWJiMzc5MDFhMzczMmM5NjU0YmE0ZGUzOTgxZjgxZTE4MTc1MjQ4YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZTg0MDgyNWI3ODUzMzdkYjAyMTRhYjNkMWE5ZjM3NDY2M2Y5ZjU5NjdkNzFlYTkwNzE1YWNmMTA2YmNkYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNzIzZDNkNDk1YzMxZjRlZjNiMjIyMjUxMTQwOWQ5ZWRlZjk0YTZjNWE3NTE5MWQ5MTZiNGM3MTQzNGM4MGUifQ"
+        },
+        {
+          "resource": "repo://src/components/products/pagination.tsx#L56-L56",
+          "version": "repo-lines-v1:sha256:7ba254a1bb62e62920b49e218defbef4cf66ce04cfc1538efbdf8780759a7e9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JhMjU0YTFiYjYyZTYyOTIwYjQ5ZTIxOGRlZmJlZjRjZjY2Y2UwNGNmYzE1MzhlZmJkZjg3ODA3NTlhN2U5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JhMjU0YTFiYjYyZTYyOTIwYjQ5ZTIxOGRlZmJlZjRjZjY2Y2UwNGNmYzE1MzhlZmJkZjg3ODA3NTlhN2U5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY5NGQzMjEzZGI2Mzk4NjQ0MGUxY2E3ZmU5ZmZkNzU1OGZjNWMxMzExYmNhMzRkNThlOTEwZjkyYWZmMmRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU3OGJiNjE2ODUyMGUzOTc0N2QzOGJhMjFkMTNjNDg4MTU2ZjI1MGFhMTRkZTIzYjdkODZkOTllMTc1NTNkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d00a610de3b14998978387e22c15d8e7",
+      "statement": "A single client error boundary at src/app/products/error.tsx covers listing and detail and retries via unstable_retry so data is refetched; the listing has a 12-card skeleton loading state.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/(listing)/loading.tsx#L1-L21",
+          "version": "repo-lines-v1:sha256:f0b78712b98f6db52356b8ba4e0c0675c979f7c31a4b0b09d1902a8f2766ae33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYjRiNzVkMGE0NzIwNmMzOGEyMGZlN2U0MDY0MGE2ZGIyZWMxOTA0OTY1MDdhOWZhMDdmNDdiYmU4ZWI0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhM2EyMDUxNDc4ZjQwYTkwMDM4MmY0ZjU2MzM5NTlhMjgzZmQzMzJmMWQ1ZGEyYjBjZGY3MjZmZjYwMDk2ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+        },
+        {
+          "resource": "repo://src/app/products/error.tsx#L5-L21",
+          "version": "repo-lines-v1:sha256:e701da470c13e8a30e1cf883a769a159897807975acf9140986d4e37f69b1ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYjgxY2ZjNmZhMDI4YmM5ODNkY2FiZDZjZGRiMTdmNzA3MGNlZDVlN2E0YmVjYjBmMDVlMTIyNDlhYjk1YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhM2EyMDUxNDc4ZjQwYTkwMDM4MmY0ZjU2MzM5NTlhMjgzZmQzMzJmMWQ1ZGEyYjBjZGY3MjZmZjYwMDk2ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2YWNkYjI5YjRiZGU4MjFhZThhZWIzMjgyY2QwNzgyNTI3ZTkxZjU2MmU4N2JhZjM2MjU2NWFiYTI1ZTJmMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

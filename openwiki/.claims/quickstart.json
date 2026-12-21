@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2b4161e67a7d444ebb9f7907ff313e914b9c61b0f74baafbe5323e8578cb8423",
+  "claims": [
+    {
+      "id": "claim_6ba6fc1ef7c443b4ac6edc74a9a81a4b",
+      "statement": "The app's live backends are Supabase for the read-only catalog (via a shared anon client) and Resend for contact emails; the project depends on Next 16.2.10, React 19.2.4, supabase-js, resend and zod.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L12-L24",
+          "version": "repo-lines-v1:sha256:05ec412310c6df4b3cb308975b5f91667b9b8b733817b4aa3a46a89c89804dc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZTVmZTZiNjI4NDA4ZjQzZGM0ZmFjNmQxODEwYzEzZjQ5MjRjYjFjNmE1YmM3N2Q0MjkwYjlmMjc1ZmY2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2ZTgzZjIyODY1NDY2ZjNjYTRmNzNkNTRiZDMzNzRmZDZlZmNlYzA4YTUyNTc4OGQxOWJhNTY5Mzk2OWFmMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwODViODAwMWZjMWQxZjNhMjBmNWI1M2IzZjZiOTI3OTlmNTcyYWVmMTdhZDdhMjBkZDk0OGUyMjc0MTIzM2IifQ"
+        },
+        {
+          "resource": "repo://src/lib/contact/send-contact-email.ts#L15-L36",
+          "version": "repo-lines-v1:sha256:845957d4b8f4fbe482df94a81e6b78248b884a198fb60b31841bad00471d576d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NDQyOWVlODdmYjlhZTljMmU2MDIyYmI1MGEzNGVkYzY4NWI5NzExODkyNTg5OWQ4ZmQ4NDVkNDgyMzViYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZGEyYTVhYmQ2M2NlN2VlNWZmNmExNzAwMTJhZGFjZTNkNTgwZTc5ZGQyZmMxZmMzZTk0NjRkNjBjMTA1NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YmFlN2I3ZDFlYTNiYWU4NjJmNzZiYjQ3Y2MzZTMxMjBmZmZkMzgxNzQ3ZGY4N2RkZGM5MGE0NDVkYjg3NWUifQ"
+        },
+        {
+          "resource": "repo://src/lib/supabase/client.ts#L9-L23",
+          "version": "repo-lines-v1:sha256:c6a5361e45b72f661eb1bd9d1af776e298b7fd846f98a1090bcd3333e84c2ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYjQyNTdkOWU4NjE5NGM2M2RkMGQ1NjI0MWE5NTEwODlmYTgwMzU3YzIyYmE2NTQ1M2NmM2VhYTRhOWZhYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2OTUxOTY4M2FkM2FiZTEyMDRmMTZkYzQxN2Q1NDVkYzNiOTY0OGVmNDgyZmE3ZTcyZDZkZmE2ZWU0ZjZjMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3cb11498e414bea93fa99ecfb7e3df8",
+      "statement": "No storefront source file calls the create_order function, so cart, checkout and login are not implemented even though the schema supports orders.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L66-L69",
+          "version": "repo-lines-v1:sha256:ffd179c4e66cbedfd0762630e70452f7e5760f6e6fd430bafb20ac1683b8ea45:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzNDUxODAxMDViMGM2NmE3N2RhZDUxYmIzNzkwMWEzNzMyYzk2NTRiYTRkZTM5ODFmODFlMTgxNzUyNDhiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdhZDlkNDE0MDI1MzQwYmQ3OTQ0YmI3ZmE2Nzg2MmZhODMzNmE3MzI4ZTU5OWU3ZjFmNzRlNGE0NGFlYmM3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZiNGU5M2UwNmM5MjEwYmIyOGU1ZDAyYjUzZjc3OTk1ZjRkOTljYzRlYjI0NzNmMTI1MjJjZTE4MjdiMjRiOSJ9"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L203-L303",
+          "version": "repo-lines-v1:sha256:b753896c2ad582483c1a7c84c3ba14d1aabd0fef160b2ea4c6078eaac00d85e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OWI1MWNjN2UwMzViODllYjQyYmE1YjE3MThkOTRhY2M1OTMzMTdkOTMzN2VmNjk0MDNjMWFmNWUxZGExNjhmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjOTVkZWEyNzRhM2VhODQyMzAxYTdlZDM5YWViM2NjNWNlMmEzZjZkMWE4YjA5M2UzMTcyZjkxNjJhOWJmZDY5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZjU3NDRjY2Q0MjViOTgwNDlhZWQ4YzI1OTRiOWE4ODBmODg1ZmQ0ZGQ5ODRkYmU0ZDY3NjQ4NzIwOTk5YTIwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YzU1Njk4MTVlNTg0Y2YyZTQ4MTYxYTYxNjljYmY4ZTFkOGFjNmUzY2Q1ZWNkOTIzOGMxZDYzNzNjZDRjMGU2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_7da4415a0f874027a10911949f7328ba",
+      "statement": "The npm scripts provide dev, build, start, lint, test (vitest run) and test:watch.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L5-L11",
+          "version": "repo-lines-v1:sha256:0f9065aa1efc260db711842a4ecf73fab1898fad49647e346ae7ee7526359efe:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJhMzI3ZTFmOTU0NTk5YmNmMGU5MWIzZWVkMzc1OGJjOTM1MjU3OTk2NzI1ZDFmZGIyYTczNjE0NmU3NTkwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2YwOTc2ZGFiOTU2Mjk5OWI0ZjJmN2M0NDUwZTU0NzcyZDExYTI0NjUzMmZmMDUzNWYwMTU1NzY2OGVmZmNlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgyMWYxNDMwN2YxMjI3OTQ2YWVjY2Y1ZDA0NTE1YzBiNDY2NDc5YWY4OWRmMzZmMzk4NzU0ODRkOWVkMTQ0NCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

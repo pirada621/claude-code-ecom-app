@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3361e0c4f707d65df7dca79939602a1af3c39ead4958a1e86fcf39065918412a",
+  "claims": [
+    {
+      "id": "claim_ab0f42e5015d476886a0f721f87f7c6f",
+      "statement": "The fake Supabase helper builds a real supabase-js client with a replaced fetch, recording each request's method, table and query params and returning a configurable status, body and Content-Range count, so tests assert actual PostgREST requests.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/helpers/fake-supabase.ts#L10-L41",
+          "version": "repo-lines-v1:sha256:188dcf75d282e5b3defbe3afcd9d566dd2573bbc3dd53b1a0dd0423e6eb21648:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZjgyMzQ1MzFlOGMyYWY2NWRhM2M2MDA3NGNlNzFhMTU4MjRmZjYzZGU3MDFkOTZmNmY5ZDQ4MTdmY2IwNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MTE2MGFlM2JhZmNhNzA4ZWEwMDc2YzhiMjJkNWExN2UzNTg3YTU5YWIxNzNjOGVlMWRhMmNhNGVlYjNiNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7599cd33d0064220945d33da0ac839a5",
+      "statement": "Page tests mock getSupabaseClient to return the fake client and call the async server components directly before rendering their output.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/app/products-pages.test.tsx#L9-L30",
+          "version": "repo-lines-v1:sha256:379d62f2026044508dd9ef48d12af11056f85bb0f9bc49b6d4ebc9a2c248bcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3Y2YyNjk5YTgyNGM5Njk4NTcyMmFhYWI3OGY5ZDNlM2I3ZjZhNmI4MDU3NTVmYTlhNmY4NDgyYjg5MTdhN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MmJlMzRjYjcwNDZiN2VhM2IwZDFkYTI3ZDJkNjMyZTZiYmEzOWQyZDY0YWU0MjdkZGZkN2EwZTIwMzExMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmODNmZDFhNmRjMWUzNGRhNTlkN2I0ODlhMTQwYTQwMWJkMWFlMTNiYzNkZWIwMWEyOTUxM2EyZWViZjg0MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2I1OGZlMzI0NmJhMGFkYWY1NWQxOTk4NDg1ODg0OTk1MWVhMzZhMmJjYjJiNzZjZTIyMTcwNzNlYzMzNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_645776cc8a6d4a02bd1f187e2b56a111",
+      "statement": "Contact action and email tests run in the node environment, mocking sendContactEmail and the resend module respectively, with environment variables stubbed.",
+      "evidence": [
+        {
+          "resource": "repo://__tests__/app/contact-actions.test.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:c090a95aa9264a1ac1ae1e8cf6f3375d6edd0fab4131e9ef9d413469bd5df78a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MGRjMmM1NDZkYzdhYzdmZTlhOWUzNzRhNTViMGE3ZmE3N2Q2NzU1YjQxMTAzNzZjODI5NzU4MDdjMmRjOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNDA0MDUyYWYzOTE0YzlkMzgxMDIzMWY2ZDQ3NDMwYTRhZjYyZTFlMDdkYjY1MjBlZDUxNThlZmI2MTllMTEifQ"
+        },
+        {
+          "resource": "repo://__tests__/lib/send-contact-email.test.ts#L1-L24",
+          "version": "repo-lines-v1:sha256:1c6a866ce64155d0d4a3ab4c2714b7d409dfe513098aa4ad367a63efb5e6e7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDBkMmE3MjMxZTI2OTRjODhjZGQ1NWNlZTE1OGRmMjUxOTg0YTc5ZjQ0YTUyNTgwYTI3YmUwOWQ5NmIyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YWE3NjYyOTIxOGE2ZDhjZWViM2JiNjU2MWI0NjhjM2RiMTdjZjBjYjliZDQxYzYxZWIxNDQ3MDBmZmUwNzUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

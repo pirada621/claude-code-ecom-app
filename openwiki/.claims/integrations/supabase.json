@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:84ee08c02e83c29757eafd6ce6596c36f984a9509c0403430d3bd41ddc4d0a4f",
+  "claims": [
+    {
+      "id": "claim_7085f2023fe645fa9260504cc13e34e6",
+      "statement": "getSupabaseClient lazily creates and caches one anon client from the two NEXT_PUBLIC_SUPABASE_* variables, throws if either is missing, and disables session persistence.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/supabase/client.ts#L9-L23",
+          "version": "repo-lines-v1:sha256:c6a5361e45b72f661eb1bd9d1af776e298b7fd846f98a1090bcd3333e84c2ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYjQyNTdkOWU4NjE5NGM2M2RkMGQ1NjI0MWE5NTEwODlmYTgwMzU3YzIyYmE2NTQ1M2NmM2VhYTRhOWZhYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2OTUxOTY4M2FkM2FiZTEyMDRmMTZkYzQxN2Q1NDVkYzNiOTY0OGVmNDgyZmE3ZTcyZDZkZmE2ZWU0ZjZjMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a16c5867ffa46f2b6832c6b0983f809",
+      "statement": "Only src/lib/products/data.ts uses the Supabase client, and each data function accepts an injectable client defaulting to the shared one.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:24a0dd2cb5988805e03be915216ca02d9caaa2c4bfa046b8876c3d0bb659d647:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU3N2FjYzhjYmUyYTQyZDJkYmRjODlmOGUxZTBkMTlmZGNiZWYxNzQ3NDY2ZjE1ZmY5NzU4MTAwODEwZTEyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYxYmQ2NjVlY2UyNDUwZWNlYTcwZTcwYjMyYWI2ZWQwNTUzMjI2YWZkM2VlOWM0NjNkYmVkNWNmZThlNDUzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM1MjRlZDAzYzk0ODM4NWU3OTI1ODE4ZTkwNTFmMjcxOGM2MGUxMWRlZjU3ZDRmY2Q0Njk5MzRlY2NjMzJlZCJ9"
+        },
+        {
+          "resource": "repo://src/lib/products/data.ts#L66-L69",
+          "version": "repo-lines-v1:sha256:ffd179c4e66cbedfd0762630e70452f7e5760f6e6fd430bafb20ac1683b8ea45:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzNDUxODAxMDViMGM2NmE3N2RhZDUxYmIzNzkwMWEzNzMyYzk2NTRiYTRkZTM5ODFmODFlMTgxNzUyNDhiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdhZDlkNDE0MDI1MzQwYmQ3OTQ0YmI3ZmE2Nzg2MmZhODMzNmE3MzI4ZTU5OWU3ZjFmNzRlNGE0NGFlYmM3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZiNGU5M2UwNmM5MjEwYmIyOGU1ZDAyYjUzZjc3OTk1ZjRkOTljYzRlYjI0NzNmMTI1MjJjZTE4MjdiMjRiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ac2c287c6ea47e7b36efdb03f1d2794",
+      "statement": "products.price is nullable (check price >= 0) and product_images.image_name stores a file name under public/product-image/.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L31-L47",
+          "version": "repo-lines-v1:sha256:8bab58c9b024a81ed34f849eb05769225f27fdfb040c75ebbee0acb52c915380:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNmZlZDI2MmFkNDFkM2Y2MmJlYmVlYzBiNjZiNjY0YTA3YTdjMjRjNDc0M2M5Y2FlNTI2YWQ1MGNiZDA2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NmYwNWE0NTRmZTQyMzQ1MzJmNGUxODRiMzNkM2Q3YjMxMjcxZjA3MGYyOWUyODI4MTU5YzRjM2Q3Y2YyNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlMmEyM2VlM2FkYzk3ZmYxMGMzMTFhN2ZlNDAzNjlkYjQ5ZDQ4ZjAyZjM1NjRjOWNkYmM0NzNiZDc1NDg5OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NGRhM2NjODc1ZGIzODZmOTk3YjU0NzYwY2EwMGE1ZTNhZDg0MDFmODI2ZDZmNDk1NGRlN2JmYTYxOGY1YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_528ada73945f4bc08b4913f33e55fff4",
+      "statement": "public.create_order is the only client path to create an order: it requires an authenticated customer, validates items, locks products in id order, rejects NULL prices and insufficient stock, snapshots prices into order_items and decrements stock.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L203-L303",
+          "version": "repo-lines-v1:sha256:b753896c2ad582483c1a7c84c3ba14d1aabd0fef160b2ea4c6078eaac00d85e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OWI1MWNjN2UwMzViODllYjQyYmE1YjE3MThkOTRhY2M1OTMzMTdkOTMzN2VmNjk0MDNjMWFmNWUxZGExNjhmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjOTVkZWEyNzRhM2VhODQyMzAxYTdlZDM5YWViM2NjNWNlMmEzZjZkMWE4YjA5M2UzMTcyZjkxNjJhOWJmZDY5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZjU3NDRjY2Q0MjViOTgwNDlhZWQ4YzI1OTRiOWE4ODBmODg1ZmQ0ZGQ5ODRkYmU0ZDY3NjQ4NzIwOTk5YTIwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YzU1Njk4MTVlNTg0Y2YyZTQ4MTYxYTYxNjljYmY4ZTFkOGFjNmUzY2Q1ZWNkOTIzOGMxZDYzNzNjZDRjMGU2In0"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L321-L324",
+          "version": "repo-lines-v1:sha256:f313fa78088ed56cd18e71602ae1d91879cbcab5673848fd971f57830e964b19:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVjNjNjMGUzYzcxMjBkY2ZmOTQxMTQwZWQ4ZWU1OWRlODE5ZWQ4YjRkODMzZmMyNjE0MGYwYTA1N2E3OWMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMxNDE5YmY3NTEwNjBjOWM1YWUzYmQ3NzFlODEyZWFiMmEwNzk3YjI4MWNkOWVhZWQyODMxOGFmMDZkMGZkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhNzBkZGMzZGIyOTlhYzRjMWRiZDAyNzUxZTZiY2UxZDk5ZmFkMmU4NzUxODRmNmI1OGQ5NGNlYTlmMjIxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRkZTAxYmY4MGMxMTUwZDFiYTQ0Zjk5N2Q0ZDE5NThhZTBhNmJkNzMxZDEzMTlmOTQ0YzQ1N2I2ZWQ2MGJlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c542edd5a5e9417791446ea3928e36ad",
+      "statement": "Row Level Security is enabled on all seven tables; catalog tables are publicly selectable but writable only by admins, while the admins table has RLS with no policies.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L329-L366",
+          "version": "repo-lines-v1:sha256:416b10755a24c194d368619d8dce4b819b724152721c0404d964a3f95460ff7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3N2Y2YTU0Nzg1YmJlMzYyNGM1OTJkOWQ0OGQ4ZTk5NzUxOWUzMzMyNTBiODU5NTIxMjNlYmViOGNlNGU3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NGFiNDViYjgwNjhjODZhM2M0N2Q3MDdiYmYxYWQzMTMwODRhNjRkN2FhMWEwOWFlN2E4NDQ1NjZkY2I0Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyY2QwYzlmNDljNmI2YzUxZjU4YmMyODNmZDhiYzI5NzdiNWU1YzI3NWQ3ODc5ZTExNDliODZhNzBlMDBiZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YWNmZjIwNzJmM2RmMTkyNWQ0NTNlMTk5MDkxMjdmNDBjN2FjNjNhZWUyZTM1MGJmMmRlYTY1ZDU3NjlhYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a28bd44974b4deea5cc10e6d5a35cd5",
+      "statement": "Customers and orders are readable by their owner or an admin; owners can update only their own name/address/phone, and orders can only have status changed by admins.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L368-L391",
+          "version": "repo-lines-v1:sha256:822f355d4e8ed0d199c9a47ef862bf49f1a5b17bcf2ae51b45623d2f39ab452b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYTBkNzI4NWRhYzEwOTViZTY0Y2UwZTc4NDAzMTdiMzM2NzkwNThkOGUyNzU3NTJmN2NmNzMxY2ZhYWE1Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOTg4MmZiYjg3ZmY2ODU4ODhiOWM0MzM0ZWVkZTkzOTdkMzZhNWNlM2E3MzA1YTczZDkwYjg1NmNjYmIyMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZWMwZmNmYjdiMTk0ZGE0ZGQwMDI5OTFiYjIzMTc5YTk0M2E3Njk4OTdiOGRkMzgzYjVkOWEzMDMxYTNlYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://supabase/migrations/20261217154531_explicit_table_grants.sql#L18-L23",
+          "version": "repo-lines-v1:sha256:6c8e9da66126032aa7076d72e68f4f81cc1ebab8af8567d1e71aa247f11116f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk0NTYyZjU0YzU3M2VkYmM4ZTVkYzFlNjUzNTE5MGIzNTIxZDRkOWI3NmIxYzg1YWQyNjM4MmRjMzcwNDJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ2NjIxNzkzNDQ1NmQyZWM0OTdmM2M3MzJlN2U4ZDAwMzJkOGVlNDBhNGU4NzAxZTBjZTRlNWI1MDBkODJmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzhhYjBmNGYxYzliMzc3YjQ0NzFhMjc5YjE3NjMwNDliMmE4NmI4ZWFjMDlkZGE5N2YzYjAxZWU5NWM2NDMwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgzMDQ2OWZmNzI4ZTJkMzQ0ZjMyZDlhZDlkYmY5NGYyNWNkNThiYjkwYmRmZGY0ZTk2NWY2NDllZDMwZGQ5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf3cd28011af42dc9472cda292ae64d7",
+      "statement": "A cancelled order is terminal, and cancelling restores product stock via triggers.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154448_init_ecommerce_schema.sql#L155-L197",
+          "version": "repo-lines-v1:sha256:1a92e6db226e27b8e798cbc34db5c18c0487816de573f1348f1cf0478e31b98e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMGNhMDRhNjJmMzNkNDUzMjg2YTFkNTdlMGE0NDhhNTUyNWM2YWNkZjU2OTFiMWQ1OGY1MDBmNDdjZjNlMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjIyNzE4ZWVhNTI5ZWYzNTMzYWFhMTQ5Y2UyNWI1ZGNmNjVkYTIyNjIzYzNjNDc4ZDE2NzQ5MTc1OTc4NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2OWI4ODVmMDU3NjYzMDg2NTdjZGRjMzM2YjA1YjI3YzZkZDE3ZTA0YjI5YWUzYTgwMTVjYzE2YmZlNzViZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNDRiMzY1ZDVhMjZlM2JmNzg5MWIyZWNkYWM1MGYxNjc0MzViMWQzOGU2MmY5OGY1N2Y3MTQxMGFiZWRlYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2759f618de6b4603a29d67745adfedae",
+      "statement": "A second migration revokes all privileges on the seven tables from anon and authenticated and re-grants only what the RLS policies expect, because the project does not auto-grant table privileges.",
+      "evidence": [
+        {
+          "resource": "repo://supabase/migrations/20261217154531_explicit_table_grants.sql#L1-L25",
+          "version": "repo-lines-v1:sha256:0daec7a609efcd70a04626ee5598a2e41b35e3a341c5715e830abdea1135eac5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMmEyMjE5YmFlZTNkOGI0ODYwN2Y3MWY5YzUxOTkyZGVkZWQ1NmYyNjE3OTM5MzdlMGI2NzY2OGVjMGJmNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MDgzOTMwYTdlNWY2ZjQzMTBmMTgyOTE5NTM4OWQ3ZmY3MDJlZGQyZGIzNjBlOWE1NGE0YmQ2ZTQ5ZDkyMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

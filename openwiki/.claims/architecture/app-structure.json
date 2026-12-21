@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3614b94004f380270cc8f541ec6e619894d5a958eec76e6c85e6a715401b2afe",
+  "claims": [
+    {
+      "id": "claim_e048d50962444573b50c884a7f86a6af",
+      "statement": "The root layout wraps every route in a shared shell: Thai-language html, skip-link, SiteHeader, a main#main region, SiteFooter, all inside TooltipProvider; the viewport is light-only.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx#L83-L123",
+          "version": "repo-lines-v1:sha256:709e80a2861be5f4ecd19ad86eb877e5578f175b033f46d1b0448e387ee36f06:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZWY0NWUyNjQ0M2RkNTdiODBkYWM5NDQwNTM4YzM4ZGUzMjBkMWQzYjZmZTUwOGQ2NTE4ODFhMDUwZmE0ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MmRiMzQwMjVlMjcyZjA4ZWQ3MmZjOGU4YTg2NDJiNDJmY2VjNmJkODA3YmUwNzBlODE2NjI3NmEzNzg0OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9b26f9f3d3f4f60b4c530bb0bf40ae1",
+      "statement": "The home page renders static mock data imported from src/lib/mock-data.ts rather than querying Supabase.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx#L14-L14",
+          "version": "repo-lines-v1:sha256:ae0edc4f4a7a3e0394dcc49a924f119bbac28ca5176460286af0de10508245e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwZWRjNGY0YTdhM2UwMzk0ZGNjNDlhOTI0ZjExOWJiYWMyOGNhNTE3NjQ2MDI4NmFmMGRlMTA1MDgyNDVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwZWRjNGY0YTdhM2UwMzk0ZGNjNDlhOTI0ZjExOWJiYWMyOGNhNTE3NjQ2MDI4NmFmMGRlMTA1MDgyNDVlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNmY2EyMjI1YTU3MDRlYTc3ZjhmZTVjZjE0M2UwNTdlZDdjNWQzOThjMThhY2EzMTk1NzBmYzhkYWUwOGY1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQ1NzI5ZTZlNGQwYWRhMzA0NzU3YmRiZjc3OTkyN2Y0ZGUyY2M1ZWJiZjBjZTkzY2VhZWViM2YxZDdjODRiOCJ9"
+        },
+        {
+          "resource": "repo://src/lib/mock-data.ts#L24-L27",
+          "version": "repo-lines-v1:sha256:c3a1144b8ff8540559ce60604661c406025d6b23a5812b387c536af9f73b0dfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIzMWRmYjk5NDMyZTU1ZjlkZmFjZGMxZTI4ZTM3MGZhZjBjOTQ5OWVmZTJiOTg4MjcwNjc5MTYyMjZkYzlkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkMGRkNzVjZTUzODdmZGMzMjBhMGE5NmZkN2YwYmRhZWUxZjdjOTZkMTM0NjAwZjgzMjdlNzZmNzNlZjZiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg2OGY5NzNkNjdlN2RiYmNhZjZhNGY2NmE5ZGFjZmVkMWI0ODNmMDE2YThlNDZjNzFmM2Q3ZWNhN2VmNTM5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzEyZDk5MTVjYjQyNTliMDhlOTFhM2FhNWVmN2Q0MjU0NmQ4MzkzMjg3NTViZGIzYjEwNGI1MWQ1MGIxYTAyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f1dde72639c4013af19a0e37d91bf01",
+      "statement": "The /products listing page fetches categories and the product listing in parallel from Supabase on the server.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/(listing)/page.tsx#L16-L24",
+          "version": "repo-lines-v1:sha256:7fed44e015b90d3c431f554911fb79010046e147a2128dcdea7486b3e60588dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVjZTU2YTk5NGEwM2M5MjFkYmI1ZWMwMTUzYmYwNTliZTY1YmRkMTZhOGFiZjNjZTdhOWQyYzRmMTQzMGY2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkxY2IyODdjOTFiYWM4ZjNmN2ZkZjk0Y2E4YjlhNDE3OTBjZmRjNzc3ZDMzNjJkYmQ2Yjk3ZjEyNWZmOTdjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjcwMDc2MWNkMzVhOTA1MzkyM2UzNWRlYjU4NDU5MDFhMGQ1YTc0NmE1NzA3NDczOTMyMzIzZmNiNmUzNjBiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50d5ec604b3f40539e8fc7be0c581783",
+      "statement": "The newsletter form is client-only and simulates a server response with a timeout; no real API exists.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/newsletter-form.tsx#L35-L43",
+          "version": "repo-lines-v1:sha256:5627be576410a4c0ccf002d1f1632fb2e0c972e2b27864a370947f574d0ca205:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E2NWRmNjM4MjgwODY5YWZmZWYxNmNmMzg5NDY5ZmMzOWQ0ZGU5MTU4ZTVjMGY2NjJkM2FkNzg2Njg3MmUyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYyMjBlMDA4ZGNhZDYzMGQyOTgyOTA5OWIxZmI3OWE2MmMwM2FhNGMxOTU0MGI1MTQ2M2Q0NWQ4ODIwNGVhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE0MWQ3M2M0NTIyYmVhMzlmZjgxNWUyNGJjZjEzMTE4NTMxZDY3MWViM2NmNTMxMjE4ODVlMTFhMWM0NzI0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE1NWQzOTdjMDg1MzBhOWMyZjVkNzRhMzRkMjhiMTQ2Zjg5NGFkNzBjNWNhYTA0NDRmY2JiODI5NGRjN2VlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_322df42c45544182ad5968aa634f06ba",
+      "statement": "Mock images are served from picsum.photos, which next.config.ts allowlists via images.remotePatterns.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.ts#L3-L16",
+          "version": "repo-lines-v1:sha256:598217fc5043de4df6ab30c48c23bbb440b93c54ddc362d9d8e8bcbd91a26d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYzMxMjNkODcwZGQwNjg5MmE2YTVkMTI3MWJiMjlkZDY3YjI4ZDMzNjY5NWI0MjMyYTZlMzUxZjE2ODk0NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNWIzNWQzMWY0ZTI4YmM0MzVjMzY3ZGY3YmI1ZGQwMjljMzM3YWUyNTM0NzljOWZmZjY1NWM3ZDRhMDk1YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NjZlMjBkMjVlNmFjNDk4MjQzNGU4N2FkZDYzYWZhNmRmOTBhMTQxMmMxZDU4OTcxMTdhZTY1ZGJmOWM1MDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

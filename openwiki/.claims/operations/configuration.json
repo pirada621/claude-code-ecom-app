@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:51374d54c38ac2bdc13562afaa3c6a29f3e1314161160f4a7e678a02a3bc54ff",
+  "claims": [
+    {
+      "id": "claim_e676a1e2e4a94991a34aaf3b129cfb65",
+      "statement": "The Supabase client and the Resend sender both validate their environment variables lazily at call time, throwing when variables are missing, rather than at import or build time.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/contact/send-contact-email.ts#L15-L23",
+          "version": "repo-lines-v1:sha256:ae83b363f9898a7638a6e59a91b7c7aae02090080a2342653dac5f8a9d953913:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZkYTJhNWFiZDYzY2U3ZWU1ZmY2YTE3MDAxMmFkYWNlM2Q1ODBlNzlkZDJmYzFmYzNlOTQ2NGQ2MGMxMDU3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRiNGVjZGU0MTk1YTlkNmMxNzc1ODEyMGI4MzA4ZTI5NWQ3OGEwMDhlNmZmYzkwNTk5ZDI2MmFhNDI1N2NjZCJ9"
+        },
+        {
+          "resource": "repo://src/lib/supabase/client.ts#L12-L18",
+          "version": "repo-lines-v1:sha256:8c2fb0799b5cda4379ed80cc73781c683e49aafa8de7c192e6e5b211112934c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM3NTA0ZTRiNGU0YjU5MWJkZmI1YjIxM2NlNzk2MDIxN2QwZTdmZGRhZjk0MDJjYjMzYmY4MjgwZWVhODY3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlNjAwNjU4NzA1NDgxNTA2Zjk4NzUwMTZkMWNkMmY3NzllZWZiZTBlY2M4NjNiY2ZkZGQ1NzZmMjhhMDcwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_90f6959db34c4c7794fc1715dbee8195",
+      "statement": "ESLint extends eslint-config-next core-web-vitals and TypeScript rules and ignores build output plus the vendored .agents directory.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs#L1-L18",
+          "version": "repo-lines-v1:sha256:f3cb9e77ce023028dc0bbf1d1b9ac3be3c270a95e9075a6b1591130c9569b12d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NDI0NWM3ZDdiOTg2OTE1NWIwMWE4NzI4ODA0Yjg5YjQ0YTRmNDI1N2U0YjhhYWZkZGRlMzZiN2Y1NjEyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNjUwMzBjMGIwYTYwODYxNDQ1MjkzZjU3NjVjODMwY2RiOWQyZGE3ZTk3NTNmZTQ0OWM3MzUxOTEyNGVmYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d050e8a812a647fd9abfc934ce84debe",
+      "statement": "Vitest runs under jsdom with React plugin, global test APIs, tsconfig path alias support, and includes tests from __tests__ and src.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.mts#L1-L15",
+          "version": "repo-lines-v1:sha256:1e6d30440c80e3a0a117b72b9f5f8417307a33a2fea56128d261c400040b9cca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNDYxYzY0YTBkNGFmMGRiOWRmMGVlZjVkNWIzMWZmMTA5NWVkYzMwNWY4Njk1Nzg5MjZhZDlkMjliYWYwNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80c27996ef2e4c658e5fd37c770d30dd",
+      "statement": "The scheduled OpenWiki workflow runs daily at 08:00 UTC or on demand, runs openwiki code --update, and opens a pull request on branch openwiki/update, but its openai-chatgpt provider needs CI credentials supplied separately.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L7",
+          "version": "repo-lines-v1:sha256:d038ed1aec28a2d5e0a1036b8ebf943c213af01107fa8740a32b19923790f456:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzViMWYyNGU2MTgwNWVlMWE5YmM3ODA0N2UxZTRiM2Q4NjE1N2Q2ZTM3ZDhhYzBiY2JlYmQ1ZTY1ZTVlZjFhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNjNGJiNzlmNmViYzg1NTU5NzVmODdjMWJiZmFkYjQ0ODFmNzBiMDNjMWE3YjBjOWNjYjRlZTNkYWM3N2Q2MSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L33-L41",
+          "version": "repo-lines-v1:sha256:811efb4b9c66cdbceac3fb3b5e9b110b31387b5b43d8ecb8cb2200dd8ef4e51a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlOGY5ZmE0MGU3YmQwNDk5ZDFjMGQ4M2ZkNzU4YWE4NWIzMDg0MmRiZDYxZjBlYTZiN2FlMTBlZmVjNzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE0MzJkZmUxOWExYTg1NDA5ZDNhYzY1ZmQyNDhkZTYyYzE0NWY5ZjdlNDBmMTcwYWVjODFhMjM2MDdiYzJlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM4M2UxNmNhNWJkMjM3ODE0ODA0ZTMwYWMxN2E1NDY4ZjVhMDNmNDRlMjhiYzE1YzRlYmQ4NDk5NjZhZjAzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUzMzQ2OWIyODgwMmUzMzczODBlNGQ4OTJjZDEyNmIyZDQ0NGJmMGRmYWEyNzAyMTIxNTM0ZGJlM2JmYmEzZiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L65-L73",
+          "version": "repo-lines-v1:sha256:e4f0c376295a0ab27415fbd9ed19def5186a7b603927304b523fd75ee9b15f04:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFjZmY0YWQzM2JhOTFiMTQ4ZTFiMWI4MjkwYjhmZmYyN2IyMDNmYWJmZWU1ODcwMjgyZGUzNjczODNiMWJlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRhNDE2NjQ5MGIxNzI5YjVlY2JmYWZiZGUyZjViYWIwOWQyZjdlZWZlNDRkZDVlZmQwNmRmZTIwNWJiNjFhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJlMWFkYWRhMTdhZTJmNGYzZDhkNDc5N2RiMzZkNTI2NzU4YmY0OWE4YzRhNzQ5ODk4NjRhNDNjY2IxOGUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ4OWRkZTY2ODA4NTU2NGZiZGRjMWJkNzczMDEwYzI0Y2FkZWI5NWJjNDZlNzExMGIzMTk3Y2RiYmE3Y2RmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb3ab5b93a1e4f3496388368d5125d21",
+      "statement": "The products error boundary receives unstable_retry, reflecting this Next.js version's API.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/error.tsx#L5-L18",
+          "version": "repo-lines-v1:sha256:3a211f736d33fc6c88483ee9a4e84c3617690a078b9b96d99f0d2ff53c5d5fbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYjgxY2ZjNmZhMDI4YmM5ODNkY2FiZDZjZGRiMTdmNzA3MGNlZDVlN2E0YmVjYjBmMDVlMTIyNDlhYjk1YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYjFhZmVjYTQ4OGQ1MDdlODAxMGEyMTZiNzM4OGNlMDZlMmVjODNmNDQ3ZTUzNzdkYzI4ZGQwMDUyZjZkZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2YWNkYjI5YjRiZGU4MjFhZThhZWIzMjgyY2QwNzgyNTI3ZTkxZjU2MmU4N2JhZjM2MjU2NWFiYTI1ZTJmMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZmFmZDc5MmI4YjczODQ2YzVjYjUyZDhiMzg5M2NiM2I0NTM3NjQ4YzM2OGRjNDNmOGIwOGZjOTE2OWE1YzUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

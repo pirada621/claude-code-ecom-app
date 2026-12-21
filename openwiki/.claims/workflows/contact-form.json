@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0d8077964ab3c0c97c5be4b1f153529493fd04f639f3db99332e87cf21b1c300",
+  "claims": [
+    {
+      "id": "claim_dd8651a48169410c95be2b574c1e558b",
+      "statement": "A submission with a non-blank honeypot field gets a fake success response without validation or email sending, and a warning is logged.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/contact/actions.ts#L28-L34",
+          "version": "repo-lines-v1:sha256:78994e707d775cd310afbd257abbcfc7610f1b3889e56e313037fddc883e1ae7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQwMmFjZDc2NGUzNWNlN2NiM2Y2MWVlNGMyMDI5NjQxYTNjMjI4ZTQwOTNjZjk2MzEzYjEwODY2NmEyMDI4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzM4MWVjNGYzYjU2NzQ2YTI1ZjJhODU4ZmIxZDFiMDZkMjQ3YzcwNjZkMjFhNDZiNjBiNjE0Njk2ZGM0OWIzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDg5MTBhZTZmMjI1ZDYzYzM2MzgxMWI1NjEyYjUzOGIxNTgyODQxMDY5NDcwYzc5YzU0YmM5OTQyMjM0NzIzYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_528fb06478804df0abb1d8444bda29c0",
+      "statement": "Contact input is trimmed once and validated by a zod schema (name 2-100, valid email, subject 3-150, message 10-2000); validation never throws and returns per-field errors.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/contact/schema.ts#L6-L37",
+          "version": "repo-lines-v1:sha256:69188ba5b174c8d3339a1b2eb796e8e8d17651557306fa8efecf94deeb489c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NzlhNmM4MGNjMDAyODE1MjNkYjFkODk5MzU3NTFkNGNiMjhjNTY0YzA0ZTJmNGRmN2Q0NDMyMGM5NWI0YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViODUzMDRjMWU0YTE0ODUyNjcyZmNlOWJjNjlkNTExMDIwZjVmZDdkYTVlYmMxNjMzY2VmZjJlNmIyNTgzZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NzY2ZDYyNTEyNGVjYzVhMGM0Y2NjZTZkMWJiZDE5MmZhYjMwODczMjlkNzNlZTU2OWVhZmU0MjUwMjdmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_03f6e37e8b9d4c5cb35c92259a6dfcfe",
+      "statement": "On validation failure the action returns field errors plus the submitted values so the form can repopulate; non-string form values are read as empty strings.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/contact/actions.ts#L13-L40",
+          "version": "repo-lines-v1:sha256:8bf5ea47814a0e5af438478571f088664364c5e4df72387c6b48921bc2e6f67e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZWQyNDI4OTkwYjI5MjI0NTU2MzdkNDY4ZmM2ZTRjOWJlMjZlNDc4ODA1NDllY2RmYmVhYTVkNTM0Y2Q0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWRjN2QzNzk4MDNmMjE0Y2ExZDU0Nzc2NTI0OTNjNDg4ZWM5YjA5NGQ4ZTFhN2M3ZDBmNjBiM2Y5YTdhYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NjFhMGJjYTFhMjYxMGUxMTljZmVkYTMzYTcxNDlmYTFjN2JjMzBmYmM1MGRhYjU0YjhmZDc1OTQyZDU4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTExN2Q1ZDRlY2JmODAyODg2NTY3YTVhZDdiMDEzYjViMmRlMDIyNjg0NWRjY2YyNzViMzFiZWRhNDJlNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b97a57edd58b4a5185b08aa714949d3d",
+      "statement": "Email delivery failures, whether a thrown network error or a Resend error value, are wrapped with a cause, logged server-side, and shown to the visitor only as a generic message.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/contact/actions.ts#L42-L53",
+          "version": "repo-lines-v1:sha256:88a99909b0f7107dac08d7ac9dadac0963d77a5ecaa5f78349733af43aa825c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDBiZWZmYzQ2NGI0ODA1OTYwNmE4NmFkY2QxYjYzOWU0MmM4ZWJiMGIzMDJiZWZkNzY2ZmNmNTgxMDVhOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYWM2ODA3ZjQzMTAyOGU5Mzk0MTQ1NmYwYWUyODNmMzk1ODM4NzhkMDU3ZGQ2YTY5N2FjODNlMTM1M2YzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhN2JmNGZlOGY4NjMwMWY0M2U1OTYyZTY2MDJiYzYzYmU1MmIyN2RiYmUxNmI1MzI3MTM4NjM0NWYxNWQ0OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzZDg3NWE3YjJhODNlZWJmNWUzMzUxNGY2ZTRmOGZlNDA0YjhiZTEzOWE5YTY2YTBkMTIwM2IzMmY4MGViMDIifQ"
+        },
+        {
+          "resource": "repo://src/lib/contact/send-contact-email.ts#L25-L45",
+          "version": "repo-lines-v1:sha256:70dcabf1a157e12c2faa1f341207511b7db3688e3f7d7481a43fb1ad37051e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZjM0YTNiYWQzZTA2ZmZhYjYwNzJhNmExYzhlOTkzN2JiYjU1ZGM0MmQ3ODRhMDc2ZGU1MTQyZWI0ZDQ3OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNDhkODIzNDc4NDNkZmNhZDE3MTU4ZWNmN2Y4ZGY2MDQzOTNiMTdlMWQ2OWQzMzRmYjQ4NDYzYTVjYjBhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec12aff74d54415c9b07a709307a5b0e",
+      "statement": "sendContactEmail reads RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL at call time, and sends a plain-text email to the admin with replyTo set to the visitor's address.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/contact/send-contact-email.ts#L15-L36",
+          "version": "repo-lines-v1:sha256:845957d4b8f4fbe482df94a81e6b78248b884a198fb60b31841bad00471d576d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NDQyOWVlODdmYjlhZTljMmU2MDIyYmI1MGEzNGVkYzY4NWI5NzExODkyNTg5OWQ4ZmQ4NDVkNDgyMzViYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZGEyYTVhYmQ2M2NlN2VlNWZmNmExNzAwMTJhZGFjZTNkNTgwZTc5ZGQyZmMxZmMzZTk0NjRkNjBjMTA1NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YmFlN2I3ZDFlYTNiYWU4NjJmNzZiYjQ3Y2MzZTMxMjBmZmZkMzgxNzQ3ZGY4N2RkZGM5MGE0NDVkYjg3NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4895bde952984f71a3c4e7d747026c05",
+      "statement": "The client form uses useActionState with a server action, resets on success, disables the submit button while pending, and keeps an always-mounted live region for announcements.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/contact/contact-form.tsx#L146-L148",
+          "version": "repo-lines-v1:sha256:45cee0b3db7a7bbd04b835b616dc43f6b11042ffffe529e9067cfa7d74e53c08:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE1ZDQwMjQzN2JmNTdhNjJkNDNhOTQyMTQ1ODAxZmMxYTNlYzJjZjYwNTA3MTc2NDIxNmI5NWU4MjZhYTM3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUzYWFhNGM0NTg0Mjg2NmZlOWI5MmQyMDk1MTU5ZTM0Mjk0M2NhMDBiZWFiMzgzOGIxM2NmNjVkYjhiNTM4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFhMDhjYTg5NDdmNDQzN2Q1Njg0ZDdjMWZmNmUyYmQwNzM2MTA2Nzk4N2JkZTc0OTc3YzcyODMzZWY3ZWZmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQyOWM1ZGFmZTlhMWE0ZWExZTA2YTZlNDFjZDJhNjY1YjRmNWJkNTg0ZDBlM2IzMmI3MjE2MzEzY2ZmOTc5ZSJ9"
+        },
+        {
+          "resource": "repo://src/components/contact/contact-form.tsx#L33-L53",
+          "version": "repo-lines-v1:sha256:27f5307b4ddb5b73a60d670f4481a586c9f59f7780c9ca4496121f1cc824ce57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODcyYTkzZjI4M2NmOTBkZjNkMjQzMDBiNTllZWVkMDc3YThkYjA1YmU2ZmM1YWJhNWIzMmIzYWZkYjhmZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwN2E1ODIxYTA2MTkyYmNhMTdiODFlN2JhOTg4YzdiNTk5MzhmZDVkNjQwZTZhZGQ4MzljM2FkM2U0NTY2YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhYjRiOGZkNWIwMzU2YTg5NmZjZWM3ZTg5MmZhMTA2NzA2NTEwNGZiMDU1YjdiMzA1ZWU4OTBhYzNiNDg3NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzODBhYzEzOWQxMzM0N2RhZDIwOWVkZDEzYmJiYjI3NWE1ODk4ZjBmNzhmMmM5ODE2MWQ0ZThiZGM1MzUwYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40d490a44b5749c09fcb7c403e43aa1a",
+      "statement": "SUPPORT_EMAIL is a display-only fallback shown in failure banners and is distinct from the server-only CONTACT_TO_EMAIL delivery address.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/contact/contact-form.tsx#L68-L79",
+          "version": "repo-lines-v1:sha256:6e172eaabb756b8efd59a5650e65d7e5c13327c9ce5cafb3691dc393a2316aba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTM5YmM0YjdhZmViYTdjYzBlYzA5ZjE4NDNjYjY0NmZhZWRhYzM1YWIwZGIyZTc5YTc5MGRjZjRkYWMyMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZTllMWE5YmIzNDcwZjJiOGM4YjQ3MTQ5MWZkNmQ2OWUzMjM3YmE5NjU5MzY1ODljMGI5MTdkMmUyNGE2MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkY2ZiOGIyYzcxZmZiNzYzY2QwNzIyZjViYzc3MDdkYzRkZGY2ZTI1MTg2ZmNiZmE2MzE0NzA4YTZkNGU3MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4YTBhNTdjZTA5MmIxZWNhYmY4YTVjYmRkOWViY2JmOGFhODEzMzE3OTVjMGE0NGMzMTExNTc4N2VhNjkwYmEifQ"
+        },
+        {
+          "resource": "repo://src/lib/contact/constants.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:b3bf6e7d85d6b8a65800a9fc521599adeffe3707099c51c90722de5c83b26939:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMxN2I2NGM0ZjYzNzllYmVkYTlkMjliZTgyZjZmODZiZGQ2N2E3OWZhNTA5OGE2MWM0NzQzZjE3NmFlNzdiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1Mjk5MDdhMzUyNjE0YTlmZmUwMDg5OTVlYTc4OTFmMzZiZmI1YzRiZWI2YTg1ZDY5NDI1MTYxMDliNWQ3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}

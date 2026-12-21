@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e75004d18e8c099398e06bff4d6da6ce10f8c3a18eb85448706bfb415051af05",
+  "claims": [
+    {
+      "id": "claim_3156d72a47074bf78cd71ce46bd510b4",
+      "statement": "The detail page validates the route id as a positive int4 and calls notFound() before querying when it is invalid, and again when no product is found.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/%5Bid%5D/page.tsx#L26-L31",
+          "version": "repo-lines-v1:sha256:8f914906b1090489e10bc29657bb227887eca24974f83647e163be29d2962416:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAxZjkxMzM2MzI1M2IzMDA3MGRjYjgxOWU2ZWViNzQ4N2FiNWY1N2M1MDhmN2Q2ZTIxNmYxZDgxMWI2MWE2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU5N2UzN2Y5OWI1ZmRhZWVlNDk5OTZjYmZjMjk2NzU4YzA0NTUxODEzOTMyMTBhODIxZjAzZTAyNDdkYjY2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzMxNDM5NTRjOTI0YWQ1NzI5NGQwNzU5M2EzMmU5MDVhNTMwMjVhODZkMDdhMWFlYjBmMzg3OTAxNTA1ZTk5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2OGZkMzdlZTA3NTkxZWRlNWRkOTBkNGY4YjA2MGZhNWVjM2JkNzI1MDA1ZDUzNTYyM2QzYTk0YWRmYzhjOCJ9"
+        },
+        {
+          "resource": "repo://src/lib/products/query-params.ts#L10-L25",
+          "version": "repo-lines-v1:sha256:0f63b3ea68b055d559e82a8f9477ec7496d863b95900c68f653c64b156fd5086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTExYTcxMmI4YzczYzA5N2U4YTFmMGFjYmE5YzQyMjYxNWMzYjllZTc3ZjdhNzBiMTZhZGYxMTk3MTNlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDM4MWI1ZTBmZTU3ZmZjZWFjYjFmYWM4YjZmZjI5ODM2MWFhYzEyMmZlODY1Y2E1ZjAzOTIwZTlmNjc5MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMGNhMzk3MzI5YWM4ZDhlNGVhZDBkMzI0ZWU0MzA3OWEzZGUyMDE5Y2Y0NDk5MmVjOWM1MmY5MTNmMDgzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YWIyYjYyODI5YmI2YWIyMzQyNzdlN2IzZWQwNjNkMmFlZGE0MDcxYzNhMmQyYjZlODlmZDU4N2E2ZjgwMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ce7a0cb4c2342e0a548ebd1d51f8c6f",
+      "statement": "getProductDetail selects category and images with deterministic image ordering (created_at then id) and returns null for a missing product via maybeSingle.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/data.ts#L157-L177",
+          "version": "repo-lines-v1:sha256:cec2fc5d3bc0ccd87dfeabee0e0d214ad3bd034dc0464a7be140c72f90b18603:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYTgwNjhmZmY0MjdhY2VhMTA2NWUzOGQxOGVlMmRmYjhiMDMzMDhkNDc0MDZjMTlmMTcxZjZhNDk0YzlmMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMzQzYjQzMzJkODIxY2JmZjliM2YxNjAxMmYyZGNmNjMyMTlmMGRhZWNmNzNjYjkyNTgwZTE0MmY1ODI5MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmODE2ZWQ1NzU2YjU3MWNhMTI2ZDRlOWY2ZjFiNDRhMDEzZDY1YzE2NmNmY2M2NzUwYzg3NTQwZmY2ODhkYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNmY2NTFmZTYyYjJlNjE0ZDQ0YzllMzQ0NTY2YzZjZjY4OTBjNmVjMzJiMTBmZThjMzM2ZWIyYmFmODAwYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48047e7bb9244f6fb3b27c8f6c82146a",
+      "statement": "Both generateMetadata and the page body call getProductDetail, so the product query runs twice per request.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/%5Bid%5D/page.tsx#L14-L30",
+          "version": "repo-lines-v1:sha256:f0081d614a2eeaae67828aa07c591d4a7cb5f29e7d4572a12bdc192e472d7606:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZmQ1MmRiZDRiMGJmMzI2N2E1NzBmYWI4NDc1ODVmOTBmNWEzYjA0YzNmZjRhOGVkOTJlNmI1NDVjN2Y1NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NTljOGIyZTNjMWMwY2Q2YmY0OTg3NzhhNTViMDNlYmVmMzYxMDA4MzQ2Zjk0MTUwZDY1MjVmYWZiY2Q1OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NzViMDEzNWFjNjkzOWRkMzk5MjRjYmNiNDUwMWRlYmRlZjFiMTRiODkxODhmNjJkZjkxZThjMDAwM2I3MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MTY5NTcwNDBiNDgzNDA3MzAyNjEzNDg1OGUwZmU1YTA5MGZmMGFhZGNmMjRkMWFiZjM1NjA4OGM2ZGNmZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a3679af9e6446ed853867593972904e",
+      "statement": "resolveProductImageUrl is the single point turning an image file name into /product-image/<name>, falling back to nopic.png when absent; images are static files in public/product-image.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/products/image.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:0dd5aa5776fe9224dc32c273add3ae310569fdc7bcd6eac49509f85565558374:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YjIxOGQ1MTU3OTM5MmU3M2Q0OTBhNWY5N2Y3NDZlYTMwM2VkZTQyNmRjMDg0ZWU4MDNjYzJkMzc3MTc1Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_676322e7d69e440c86e96a1234b91637",
+      "statement": "formatPrice formats THB with two decimals for th-TH, shows 'ไม่ระบุราคา' for null, blank or non-numeric values, and still formats a price of 0.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/format/currency.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:f3cc8825dc7c15b8a0aca2e45e56a56c59e06af84dfda2b8a29a861b96667ccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NWEyMjU4NzQ2ZGI5OTMyOWU1NDU3NDRlMThkMDlmYjE4MGZlNTQ5ZDAyYjcwYzljYjYyM2Q1Zjc3OTFkNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f65010b2b684adc91862acc3cb6a7ac",
+      "statement": "The first gallery image loads eagerly with high fetch priority while the rest are lazy; a product without images shows a placeholder tile.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/products/%5Bid%5D/page.tsx#L33-L67",
+          "version": "repo-lines-v1:sha256:515b3fd5c15aa4d5eb73c09d205239f37a6995e2403b88cd8f78971423ca1f19:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMTZiOTI1OTQ4Y2YwNjI4MmUzMTViZTg0ZWY4MTg2NTkxNThlOTJmOWI4NmNmMzQ2OTRkNDczOTBjMjk1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWQ1YzhkODM2Yjg1NjRmNDEyM2IwZDVhM2JiYjhkOWQ1MjRjZDhkYTE2YTNmN2E5NGE0N2I4MjFkMjM5ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ODNlMzdjZDA3MDYxNGYxYzE1MmY4MTMxNTRlNGE4NWZiYThkMmMwOTE1MWZjZDIwMzAyNzUyMGE4YTRhNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZmY5NzU3ZTA5ODhjMzU3MWYyMGY0MmQ5ZWE5NTgxYjNjYjE4ZmM1OTE3NmFhZTc5OTNmMTQwNmE3OGQ0NjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T15:51:04.182Z"
+  }
+}
