@@ -42,7 +42,7 @@ export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70">
+    <header className="sticky top-0 z-40 border-b border-border bg-secondary/95 backdrop-blur-md supports-backdrop-filter:bg-secondary/90">
       <div className="hidden border-b border-border bg-secondary text-secondary-foreground sm:block">
         <p className="container-page py-2 text-center text-xs">
           Free nationwide shipping on orders over ฿990 · Subscribe to our newsletter for 10% off
