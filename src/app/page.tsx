@@ -344,7 +344,7 @@ function CategoryTile({
             {category.name}
           </p>
           <p data-numeric className="mt-0.5 text-xs text-white/70">
-            {category.productCount} รายการ
+            {category.productCount > 0 ? `${category.productCount} รายการ` : "เร็วๆ นี้"}
           </p>
         </div>
         <ArrowUpRightIcon className="size-5 shrink-0 text-white/80 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
