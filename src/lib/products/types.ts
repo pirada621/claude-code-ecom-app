@@ -32,6 +32,7 @@ export type ProductDetail = {
   description: string | null;
   price: string | number | null;
   salePrice: string | number | null;
+  stockQuantity: number;
   category: ProductCategory | null;
   images: Array<{
     id: number;

@@ -13,6 +13,17 @@ import { getDiscountPercent } from "@/lib/products/sale";
 
 type Params = { id: string };
 
+/** At or below this many units the page shows a "low stock" warning. */
+const LOW_STOCK_THRESHOLD = 10;
+
+function getStockStatus(quantity: number) {
+  if (quantity <= 0) return { variant: "destructive", label: "สินค้าหมด" } as const;
+  if (quantity <= LOW_STOCK_THRESHOLD) {
+    return { variant: "warning", label: `เหลือเพียง ${quantity} ชิ้น` } as const;
+  }
+  return { variant: "success", label: "มีสินค้า" } as const;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -34,6 +45,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
 
   const gallery = product.images.length > 0 ? product.images : null;
   const discountPercent = getDiscountPercent(product.price, product.salePrice);
+  const stock = getStockStatus(product.stockQuantity);
 
   return (
     <section className="container-page py-10 lg:py-14">
@@ -89,6 +101,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
               {formatPrice(product.price)}
             </p>
           )}
+
+          <p className="mt-3">
+            <Badge variant={stock.variant}>{stock.label}</Badge>
+          </p>
 
           {product.description && (
             <p className="mt-6 max-w-[60ch] text-body text-muted-foreground">{product.description}</p>
