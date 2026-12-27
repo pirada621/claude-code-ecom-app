@@ -26,7 +26,7 @@ describe("getProductListing", () => {
 
     expect(requests).toHaveLength(1); // AT-10: ไม่มี query ต่อรูปต่อสินค้า
     const { params } = requests[0];
-    expect(params.get("select")).toBe("id,name,price,product_images(id,image_name,created_at)");
+    expect(params.get("select")).toBe("id,name,price,sale_price,product_images(id,image_name,created_at)");
     expect(params.get("offset")).toBe("12");
     expect(params.get("limit")).toBe("12");
     expect(params.get("order")).toBe("id.asc");
@@ -37,14 +37,19 @@ describe("getProductListing", () => {
     expect(result.items.map((item) => item.mainImageName)).toEqual(["front.jpg", null]);
   });
 
-  test("search และ category อยู่ใน query เดียวกัน", async () => {
-    const { client, requests } = createFakeSupabase(() => ({ count: 0 }));
+  test("search หาจากชื่อ แท็ก และชื่อหมวด ร่วมกับ filter category", async () => {
+    const { client, requests } = createFakeSupabase((request) =>
+      request.table === "categories" ? { body: [{ id: 5 }, { id: 6 }] } : { count: 0 }
+    );
 
     await getProductListing({ ...DEFAULTS, q: "coffee", categoryId: 3 }, client);
 
-    expect(requests).toHaveLength(1);
+    expect(requests).toHaveLength(2);
     expect(requests[0].params.get("name")).toBe("ilike.%coffee%");
-    expect(requests[0].params.get("category_id")).toBe("eq.3");
+    expect(requests[1].params.get("or")).toBe(
+      '(name.ilike."%coffee%",tags.ilike."%coffee%",category_id.in.(5,6))'
+    );
+    expect(requests[1].params.get("category_id")).toBe("eq.3");
   });
 
   test("wildcard ที่ผู้ใช้พิมพ์ถูกค้นเป็นตัวอักษรธรรมดา", async () => {
@@ -53,6 +58,8 @@ describe("getProductListing", () => {
     await getProductListing({ ...DEFAULTS, q: "50%_\\*" }, client);
 
     expect(requests[0].params.get("name")).toBe("ilike.%50\\%\\_\\\\_%");
+    // ใน `or` ค่าถูกครอบด้วย quote จึงต้อง escape backslash อีกชั้น
+    expect(requests[1].params.get("or")).toContain('name.ilike."%50\\\\%\\\\_\\\\\\\\_%"');
   });
 
   test.each([
@@ -68,7 +75,9 @@ describe("getProductListing", () => {
 
   test("page เกินช่วง (PGRST103) นับใหม่ด้วย filter เดียวกันแทนการ error", async () => {
     const { client, requests } = createFakeSupabase((request) =>
-      request.method === "HEAD"
+      request.table === "categories"
+        ? { body: [] }
+        : request.method === "HEAD"
         ? { count: 5 }
         : { status: 416, body: { code: "PGRST103", message: "Requested range not satisfiable" } }
     );
@@ -76,8 +85,9 @@ describe("getProductListing", () => {
     const result = await getProductListing({ ...DEFAULTS, q: "a", categoryId: 4, page: 9 }, client);
 
     expect(result).toMatchObject({ items: [], totalItems: 5, totalPages: 1, page: 9 });
-    expect(requests[1].params.get("name")).toBe(requests[0].params.get("name"));
-    expect(requests[1].params.get("category_id")).toBe("eq.4");
+    const [listing, count] = requests.filter((request) => request.table === "products");
+    expect(count.params.get("or")).toBe(listing.params.get("or"));
+    expect(count.params.get("category_id")).toBe("eq.4");
   });
 
   test("database error ถูกห่อเป็น ProductQueryError ที่ไม่มีรายละเอียดภายในใน message", async () => {

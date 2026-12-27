@@ -57,6 +57,25 @@ function containsPattern(q: string): string {
   return `%${q.replace(/[\\%_]/g, "\\$&").replaceAll("*", "_")}%`;
 }
 
+/**
+ * PostgREST `or` filter for a search: `q` matches the product name, its tags
+ * (synonyms and Thai spellings such as "ไอโฟน"), or the name of its category.
+ */
+async function searchFilter(q: string, client: SupabaseClient): Promise<string> {
+  const pattern = containsPattern(q);
+  const { data, error } = await client.from("categories").select("id").ilike("name", pattern);
+
+  if (error) {
+    throw new ProductQueryError("Failed to search categories", error);
+  }
+
+  // Quoted so that commas and parentheses typed by the visitor stay literal.
+  const quoted = `"${pattern.replace(/[\\"]/g, "\\$&")}"`;
+  const textFilter = `name.ilike.${quoted},tags.ilike.${quoted}`;
+  const ids = (data ?? []).map((category) => category.id);
+  return ids.length > 0 ? `${textFilter},category_id.in.(${ids.join(",")})` : textFilter;
+}
+
 /** PostgREST error code for an offset beyond the last row a filter can match. */
 const RANGE_NOT_SATISFIABLE = "PGRST103";
 
@@ -78,7 +97,7 @@ async function countProducts(
     query = query.not("sale_price", "is", null);
   }
   if (params.q) {
-    query = query.ilike("name", containsPattern(params.q));
+    query = query.or(await searchFilter(params.q, client));
   }
   if (params.categoryId) {
     query = query.eq("category_id", params.categoryId);
@@ -112,7 +131,7 @@ export async function getProductListing(
     query = query.not("sale_price", "is", null);
   }
   if (params.q) {
-    query = query.ilike("name", containsPattern(params.q));
+    query = query.or(await searchFilter(params.q, client));
   }
   if (params.categoryId) {
     query = query.eq("category_id", params.categoryId);
