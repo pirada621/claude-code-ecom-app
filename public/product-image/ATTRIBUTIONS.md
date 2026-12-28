@@ -3,6 +3,8 @@
 Main product images are front-view illustrations produced for this project
 (1254×1254, shared background and shadow). They are drawings, not manufacturer
 photographs. `sony-wh-1000xm5-side.jpg`, `xiaomi-pad-7-back.jpg`, `bose-qc-ultra-side.jpg` are also project illustrations.
+So are both images of the OnePlus 13, Dell XPS 13, Galaxy Buds3 Pro, Lenovo Tab P12,
+Keychron K2 and USB-C hub.
 
 The files below are secondary gallery images: third-party photographs from
 Wikimedia Commons, used under the licence shown. Each was cropped and resized to
