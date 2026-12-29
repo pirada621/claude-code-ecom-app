@@ -40,9 +40,9 @@ const statusChipVariants = cva(
   {
     variants: {
       status: {
-        success: "bg-[#DCFCE7] text-[#166534]",
-        warning: "bg-[#FEF9C3] text-[#854D0E]",
-        error: "bg-[#FEE2E2] text-[#991B1B]",
+        success: "bg-[#DCFCE7] text-[#166534] dark:bg-success/15 dark:text-success",
+        warning: "bg-[#FEF9C3] text-[#854D0E] dark:bg-warning/15 dark:text-warning",
+        error: "bg-[#FEE2E2] text-[#991B1B] dark:bg-error/15 dark:text-error",
       },
     },
     defaultVariants: {

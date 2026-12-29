@@ -10,6 +10,7 @@ import {
   UserIcon,
 } from "@phosphor-icons/react";
 
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
 // There is no cart yet, so the badge stays hidden instead of showing a made-up count.
 const cartCount = 0;
 
-const iconLink = buttonVariants({ variant: "ghost", size: "icon" });
+const iconLink = buttonVariants({ variant: "ghost", size: "icon", className: "max-sm:size-9 max-[359px]:size-8!" });
 
 export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
   const pathname = usePathname();
@@ -52,7 +53,7 @@ export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
 
       <div className="container-page flex items-center gap-2 py-3.5 sm:gap-4">
         <Sheet>
-          <SheetTrigger render={<Button variant="ghost" size="icon" className="xl:hidden" />}>
+          <SheetTrigger render={<Button variant="ghost" size="icon" className="max-sm:size-9 max-[359px]:size-8! xl:hidden" />}>
             <ListIcon />
             <span className="sr-only">Open menu</span>
           </SheetTrigger>
@@ -82,7 +83,7 @@ export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
 
         <Link
           href="/"
-          className="font-heading text-xl leading-none font-medium tracking-tight text-foreground sm:text-2xl"
+          className="font-heading text-lg leading-none font-medium tracking-tight text-foreground sm:text-2xl"
         >
           CodingThailand
         </Link>
@@ -136,6 +137,7 @@ export function SiteHeader({ categories }: { categories: ProductCategory[] }) {
           >
             <MagnifyingGlassIcon />
           </Link>
+          <ThemeToggle />
           <Link
             href="/account"
             className={cn(iconLink, "hidden sm:inline-flex")}

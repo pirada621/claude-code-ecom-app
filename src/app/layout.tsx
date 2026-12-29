@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getCategories } from "@/lib/products/data";
+import { themeScript } from "@/lib/theme";
 
 // CodingThailand type stack: Fraunces for editorial headlines, Geist for body copy,
 // Geist Mono for prices and order numbers. None of the latin faces ship Thai
@@ -84,11 +85,13 @@ export const metadata: Metadata = {
   },
 };
 
-// The palette is light-only for now — say so, or the browser renders form
-// controls in dark chrome for anyone whose OS is set to dark.
+// Browser chrome colour. color-scheme itself is set in globals.css, where it can
+// follow the theme toggle.
 export const viewport: Viewport = {
-  themeColor: "#FAF7F2",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#16130F" },
+  ],
 };
 
 export default async function RootLayout({
@@ -103,6 +106,8 @@ export default async function RootLayout({
   return (
     <html
       lang="th"
+      // The theme script adds "dark" to this element before React hydrates.
+      suppressHydrationWarning
       className={cn(
         "h-full",
         "antialiased",
@@ -114,6 +119,9 @@ export default async function RootLayout({
         notoSansThai.variable
       )}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <TooltipProvider>
           <a

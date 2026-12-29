@@ -84,6 +84,7 @@
    Every neutral is tinted with the same warm hue so nothing reads cold,
    and no accent goes past ~60% saturation. */
 :root {
+  color-scheme: light;
   --background: #FAF7F2;
   --foreground: #1C1815;
   --card: #FEFCF9;
@@ -133,6 +134,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #16130F;
   --foreground: #F4EFE7;
   --card: #1F1B16;
