@@ -5,6 +5,7 @@ import type { ListingSearchParams } from "@/lib/products/query-params";
 import type {
   CategorySummary,
   ProductCategory,
+  ProductColor,
   ProductDetail,
   ProductListResult,
 } from "@/lib/products/types";
@@ -40,12 +41,27 @@ type ProductDetailRow = {
   price: string | number | null;
   sale_price: string | number | null;
   stock_quantity: number;
+  colors: unknown;
   categories: { id: number; name: string } | null;
   product_images: ProductImageRow[] | null;
 };
 
 function mainImageName(images: ProductImageRow[] | null): string | null {
   return images?.[0]?.image_name ?? null;
+}
+
+/** `products.colors` is free-form JSON: keep only well-formed, uniquely named entries. */
+function parseColors(value: unknown): ProductColor[] {
+  if (!Array.isArray(value)) return [];
+
+  const colors = new Map<string, ProductColor>();
+  for (const entry of value) {
+    const { name, hex } = (entry ?? {}) as Record<string, unknown>;
+    if (typeof name !== "string" || name.trim() === "") continue;
+    if (typeof hex !== "string" || !/^#[0-9a-f]{6}$/i.test(hex)) continue;
+    colors.set(name, { name, hex });
+  }
+  return [...colors.values()];
 }
 
 /**
@@ -254,7 +270,7 @@ export async function getProductDetail(
   const { data, error } = await client
     .from("products")
     .select(
-      "id, name, description, price, sale_price, stock_quantity, categories(id, name), product_images(id, image_name, created_at)"
+      "id, name, description, price, sale_price, stock_quantity, colors, categories(id, name), product_images(id, image_name, created_at)"
     )
     .order("created_at", { foreignTable: "product_images", ascending: true, nullsFirst: false })
     .order("id", { foreignTable: "product_images", ascending: true })
@@ -275,6 +291,7 @@ export async function getProductDetail(
     price: row.price,
     salePrice: row.sale_price,
     stockQuantity: row.stock_quantity,
+    colors: parseColors(row.colors),
     category: row.categories ? { id: row.categories.id, name: row.categories.name } : null,
     images: (row.product_images ?? []).map((image) => ({
       id: image.id,

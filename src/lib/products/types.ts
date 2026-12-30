@@ -26,6 +26,12 @@ export type CategorySummary = ProductCategory & {
   imageName: string | null;
 };
 
+export type ProductColor = {
+  name: string;
+  /** CSS color as `#rrggbb`, used to paint the swatch. */
+  hex: string;
+};
+
 export type ProductDetail = {
   id: number;
   name: string;
@@ -33,6 +39,8 @@ export type ProductDetail = {
   price: string | number | null;
   salePrice: string | number | null;
   stockQuantity: number;
+  /** Selectable colors, default first; empty when the product has no color choice. */
+  colors: ProductColor[];
   category: ProductCategory | null;
   images: Array<{
     id: number;

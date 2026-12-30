@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { ColorPicker } from "@/components/products/color-picker";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format/currency";
@@ -105,6 +106,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
           <p className="mt-3">
             <Badge variant={stock.variant}>{stock.label}</Badge>
           </p>
+
+          {product.colors.length > 0 && <ColorPicker key={product.id} colors={product.colors} />}
 
           {product.description && (
             <p className="mt-6 max-w-[60ch] text-body text-muted-foreground">{product.description}</p>

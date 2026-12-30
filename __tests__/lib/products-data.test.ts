@@ -148,6 +148,24 @@ describe("getProductDetail", () => {
     expect(await getProductDetail(9, client)).toMatchObject({ category: null, images: [] });
   });
 
+  test("สีสินค้า: คงลำดับไว้ และตัดรายการที่ข้อมูลไม่ถูกต้องออก", async () => {
+    const colors = [
+      { name: "ดำ", hex: "#222224" },
+      { name: "ครีม", hex: "#E6E0D3" },
+      { name: "", hex: "#ffffff" },
+      { name: "แดง", hex: "red" },
+      null,
+    ];
+    const { client, requests } = createFakeSupabase(() => ({
+      body: [{ ...row(9), description: null, categories: null, colors }],
+    }));
+
+    const product = await getProductDetail(9, client);
+
+    expect(requests[0].params.get("select")).toContain("colors");
+    expect(product?.colors).toEqual(colors.slice(0, 2));
+  });
+
   test("ไม่พบสินค้าคืน null", async () => {
     const { client } = createFakeSupabase(() => ({ body: [] }));
     expect(await getProductDetail(404, client)).toBeNull();

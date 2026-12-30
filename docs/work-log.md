@@ -89,3 +89,19 @@
 ### ค้างอยู่
 
 - ดูหน้าตาโหมดมืดแล้วเฉพาะหน้าแรก หน้าสินค้า และหน้าติดต่อเรา หน้าอื่นยังไม่ได้ไล่ดู
+
+## 2026-12-30
+
+### ที่ทำ
+
+- หน้ารายละเอียดสินค้าเลือกสีได้ (โทนกลาง 2–4 สี) สำหรับสินค้า 8 ชิ้น
+  - 4 สี: MacBook Air M3, iPhone 16 Pro
+  - 3 สี: Samsung Galaxy S25 Ultra, Bose QuietComfort Ultra Headphones
+  - 2 สี: Sony WH-1000XM5, Logitech MX Master 3S, Dell XPS 13, Samsung Galaxy Buds3 Pro
+- เพิ่มคอลัมน์ `products.colors` บน Supabase (migration `20261230141624_add_products_colors.sql`)
+- เทสต์ผ่าน 79 ข้อ type check และ lint ผ่าน ตรวจในเบราว์เซอร์แล้ว
+
+### ค้างอยู่
+
+- รูปสินค้ายังไม่เปลี่ยนตามสีที่เลือก
+- สีที่เลือกยังไม่ถูกบันทึก เพราะยังไม่มีตะกร้าจริง
